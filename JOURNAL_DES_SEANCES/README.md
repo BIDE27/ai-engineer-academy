@@ -1,0 +1,11 @@
+# 📝 JOURNAL DES SÉANCES
+
+Ce dossier conserve une **trace complète et structurée de chaque séance de cours** (notions vues, exemples, exercices faits, erreurs corrigées, points de blocage et prochaine étape).
+
+L'objectif : pouvoir **revoir le cours à tout moment** et **reprendre instantanément** sur n'importe quel ordinateur ou compte IA.
+
+---
+
+## 📅 Index des séances
+
+1. [2026-12-11 — Séance 00 : Refonte du Plan v2.0, Règle des 10% & Début Module 01](2026-12-11_Seance_00_Initialisation_et_Plan.md)

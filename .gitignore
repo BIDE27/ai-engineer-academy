@@ -1,0 +1,27 @@
+# Secrets & Environnement
+.env
+.env.local
+*.key
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Données volumineuses & bases locales temporaires
+*.db
+*.sqlite
+chroma_db/
+*.csv
+*.parquet
+
+# OS & Éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
