@@ -2,16 +2,16 @@
 
 > **📍 OÙ J'EN SUIS ACTUELLEMENT :**
 > - **Module en cours** : Module 01 — Apprendre Python
-> - **Chapitre en cours** : Chapitre 1 — Comprendre l'écosystème et exécuter du code
-> - **Dernière séance** : [2026-12-11 — Initialisation, Plan v2.0 & Début Module 01](JOURNAL_DES_SEANCES/2026-12-11_Seance_00_Initialisation_et_Plan.md)
-> - **Prochaine action attendue** : Répondre aux 3 questions de vérification/audit du Chapitre 1 (commentaires/`print`, bug `nom_utilisateur`, installation Python).
+> - **Chapitre en cours** : Chapitre 2 — Données, Variables et Logique de base (`if/else`, boucles)
+> - **Dernière séance** : [2026-12-14 — Séance 01 : Module 01 Chapitre 1 validé (20/20)](JOURNAL_DES_SEANCES/2026-12-14_Seance_01_Python_Chapitre1.md)
+> - **Prochaine action attendue** : Démarrer le cours du Chapitre 2 (types de données, `if/elif/else` et boucles).
 
 ---
 
 ## 🎯 Avancement global par module
 
 - [x] **00 - Guide Général & Méthode v2.0** (Plan validé + Règle des 10% + Suivi GitHub)
-- [ ] **01 - Apprendre Python** (En cours — 0/6 chapitres)
+- [ ] **01 - Apprendre Python** (En cours — 1/6 chapitres)
 - [ ] **02 - Outils du Builder et API** (0/5 chapitres)
 - [ ] **03 - Données et Machine Learning Moderne** (0/5 chapitres)
 - [ ] **04 - Deep Learning et Transformers** (0/4 chapitres)
@@ -25,8 +25,8 @@
 ## 📋 Checklist détaillée des chapitres
 
 ### 🐍 Module 01 — Apprendre Python
-- [ ] Chapitre 1 : Comprendre l'écosystème et exécuter du code *(En cours)*
-- [ ] Chapitre 2 : Données, Variables et Logique de base (`if/else`, boucles)
+- [x] Chapitre 1 : Comprendre l'écosystème et exécuter du code *(Validé — 20/20)*
+- [ ] Chapitre 2 : Données, Variables et Logique de base (`if/else`, boucles) *(En cours)*
 - [ ] Chapitre 3 : Collections (Listes & Dictionnaires — le langage de l'IA)
 - [ ] Chapitre 4 : Fonctions, Modules et Bibliothèques
 - [ ] Chapitre 5 : Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback)

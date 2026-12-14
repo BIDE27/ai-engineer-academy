@@ -9,3 +9,4 @@ L'objectif : pouvoir **revoir le cours à tout moment** et **reprendre instantan
 ## 📅 Index des séances
 
 1. [2026-12-11 — Séance 00 : Refonte du Plan v2.0, Règle des 10% & Début Module 01](2026-12-11_Seance_00_Initialisation_et_Plan.md)
+2. [2026-12-14 — Séance 01 : Module 01 Chapitre 1 validé (3 variations + Interro 20/20)](2026-12-14_Seance_01_Python_Chapitre1.md)
