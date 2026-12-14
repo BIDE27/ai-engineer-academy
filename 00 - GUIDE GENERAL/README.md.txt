@@ -56,16 +56,26 @@ Chaque séance respecte cette structure :
 - Pose-moi 2 ou 3 questions de réflexion (pas de par cœur).
 - Exemple : *"Si tu devais demander à une IA de construire ceci, que lui préciserais-tu ? Quel risque vois-tu ?"*
 
-## 4. Pratique Assistée par l'IA (Construction)
+## 4. Pratique Assistée par l'IA — Mode Ermite (3 Variations obligatoires)
+Pour chaque notion importante, on ne s'arrête jamais à un seul exemple. On fait **au moins 3 variations** pour ancrer les réflexes :
+1. **Variation 1 (Construire / Modifier)** : Piloter l'IA en français pour créer ou adapter un outil/script.
+2. **Variation 2 (Auditer / Déboguer)** : Lire un extrait contenant un piège ou une erreur subtile et le diagnostiquer.
+3. **Variation 3 (Transposer)** : Appliquer la même logique à un autre contexte concret ou métier.
+
 Progression en 4 niveaux :
 - **Niveau 1 ⭐ (Observer)** : Exécuter et modifier un paramètre dans un outil/script existant.
 - **Niveau 2 ⭐⭐ (Piloter)** : Rédiger un prompt précis en français pour faire générer une petite fonctionnalité à l'IA, puis vérifier le résultat.
 - **Niveau 3 ⭐⭐⭐ (Déboguer)** : Corriger un comportement cassé ou une erreur retournée par l'outil en dialoguant avec l'IA.
 - **Niveau 4 ⭐⭐⭐⭐ (Architecturer)** : Combiner plusieurs briques (API, données, LLM, interface) pour créer un mini-outil fonctionnel.
 
-## 5. Mini-Projet de Module
-- Chaque module se termine par une vraie petite réalisation concrète et utile.
-- **Je ne code pas tout à la main** : je joue le rôle du **Chef de projet / Architecte**. Je définis le besoin, je découpe en étapes, je pilote l'IA pour générer les briques, je teste, je vérifie la qualité et la sécurité, et je comprends chaque brique assemblée.
+## 5. Mini-Projet, Interrogations & Compositions Trimestrielles
+- **Mini-Projet de Module** : Chaque module se termine par une réalisation concrète où je joue le rôle de **Chef de projet / Architecte** (spécifier, piloter l'IA, tester, auditer).
+- **Interrogations Flash** : Régulièrement (fin de chapitre ou début de séance), 3 questions de logique + 1 petit code à auditer sans aide pour vérifier que les acquis tiennent.
+- **Compositions de Fin de Trimestre (Notées sur 20 avec bulletin)** :
+  - **Trimestre 1** (fin du Module 03) : Python + Outils/API + Données/ML
+  - **Trimestre 2** (fin du Module 06) : Transformers/Fine-Tuning + LLM/Evals + RAG
+  - **Trimestre 3** (fin du Module 08) : Agents/MCP + Déploiement + Gouvernance Entreprise & Entretien blanc
+  - Chaque composition évalue : **architecture, audit de code piégé, mini-construction pilotée par IA et justification orale des choix**.
 
 ## 6. Bilan de séance & Sauvegarde (Obligatoire)
 À la fin de chaque séance :

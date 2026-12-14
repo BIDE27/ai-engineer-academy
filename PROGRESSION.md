@@ -88,3 +88,10 @@
 - [ ] **Projet 2 (RAG)** : Assistant documentaire sourcé avec contrôle d'accès (RBAC)
 - [ ] **Projet 3 (Agent)** : Agent IA connecté via outils / MCP avec validation humaine
 - [ ] **Projet 4 (Capstone Entreprise)** : Application IA complète déployée en ligne avec évals, sécurité et coûts maîtrisés
+
+---
+
+## 📝 Compositions Trimestrielles (Notées /20)
+- [ ] **Composition Trimestre 1** (Fin Module 03 : Python + Outils/API + ML) — Note : `__/20`
+- [ ] **Composition Trimestre 2** (Fin Module 06 : Transformers/Fine-Tuning + LLM + RAG) — Note : `__/20`
+- [ ] **Composition Trimestre 3** (Fin Module 08 : Agents/MCP + Déploiement + Gouvernance Entreprise) — Note : `__/20`
