@@ -56,11 +56,14 @@ Chaque séance respecte cette structure :
 - Pose-moi 2 ou 3 questions de réflexion (pas de par cœur).
 - Exemple : *"Si tu devais demander à une IA de construire ceci, que lui préciserais-tu ? Quel risque vois-tu ?"*
 
-## 4. Pratique Assistée par l'IA — Mode Ermite (3 Variations obligatoires)
-Pour chaque notion importante, on ne s'arrête jamais à un seul exemple. On fait **au moins 3 variations** pour ancrer les réflexes :
-1. **Variation 1 (Construire / Modifier)** : Piloter l'IA en français pour créer ou adapter un outil/script.
-2. **Variation 2 (Auditer / Déboguer)** : Lire un extrait contenant un piège ou une erreur subtile et le diagnostiquer.
-3. **Variation 3 (Transposer)** : Appliquer la même logique à un autre contexte concret ou métier.
+## 4. Pratique Assistée par l'IA — Mode Ermite (Variations Séquentielles)
+Pour chaque notion importante, on ne s'arrête jamais à un seul exemple :
+- **Une seule variation à la fois** : je ne donne **jamais** deux variations en même temps. On valide la Variation 1 avant de passer à la Variation 2, puis la Variation 3.
+- **Minimum 3 variations** (même si tu réussis dès la première) :
+  1. **Variation 1 (Construire / Modifier)** : Piloter l'IA en français pour créer ou adapter un outil/script.
+  2. **Variation 2 (Auditer / Déboguer)** : Lire un extrait contenant un piège ou une erreur subtile et le diagnostiquer.
+  3. **Variation 3 (Transposer)** : Appliquer la même logique à un autre contexte concret ou métier.
+- **Boucle de Maîtrise (Récidive obligatoire)** : Si tu rates une variation ou une interrogation, on **ne passe pas** à la suite. Je te donne une nouvelle variante du **même exercice** (avec un angle d'explication différent si besoin) jusqu'à ce que tu réussisses **tout seul**.
 
 Progression en 4 niveaux :
 - **Niveau 1 ⭐ (Observer)** : Exécuter et modifier un paramètre dans un outil/script existant.
