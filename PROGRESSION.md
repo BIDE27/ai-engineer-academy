@@ -13,12 +13,14 @@
 - [x] **00 - Guide Général & Méthode v2.0** (Plan validé + Règle des 10% + Suivi GitHub)
 - [ ] **01 - Apprendre Python** (En cours — 1/6 chapitres)
 - [ ] **02 - Outils du Builder et API** (0/5 chapitres)
-- [ ] **03 - Données et Machine Learning Moderne** (0/5 chapitres)
+- [ ] **03 - Données, SQL et Data Science Moderne** (0/5 chapitres)
 - [ ] **04 - Deep Learning et Transformers** (0/4 chapitres)
 - [ ] **05 - Ingénierie des LLM et Prompting Avancé** (0/5 chapitres)
 - [ ] **06 - RAG et Bases Vectorielles** (0/5 chapitres)
 - [ ] **07 - Agents IA et Workflows Automatisés** (0/5 chapitres)
 - [ ] **08 - Déploiement, Produit, Entreprise & Veille IA** (0/6 chapitres)
+- [ ] **09 - Big Data & Data Engineering Moderne** (0/5 chapitres)
+- [ ] **10 - Cybersécurité Appliquée & Sécurité IA** (0/5 chapitres)
 
 ---
 
@@ -81,6 +83,20 @@
 - [ ] Chapitre 5 : Méthode de Veille IA
 - [ ] Chapitre 6 : Portfolio Professionnel, Entretiens & Grand Projet Final (Capstone)
 
+### 🐘 Module 09 — Big Data & Data Engineering Moderne
+- [ ] Chapitre 1 : Comprendre le Big Data Moderne (3V, Parquet, OLTP vs OLAP)
+- [ ] Chapitre 2 : SQL Analytique Piloté par l'IA (DuckDB)
+- [ ] Chapitre 3 : Pipelines ETL / ELT & Traitement Rapide (Polars / PySpark)
+- [ ] Chapitre 4 : Cloud Data Warehouses & Streaming (BigQuery Sandbox, Kafka)
+- [ ] Chapitre 5 : Mini-Projet Final (Pipeline Data-to-AI)
+
+### 🛡️ Module 10 — Cybersécurité Appliquée & Sécurité des Systèmes IA
+- [ ] Chapitre 1 : Fondations Cyber & Principe du Moindre Privilège (IAM)
+- [ ] Chapitre 2 : Sécurité Web & API (OWASP Top 10)
+- [ ] Chapitre 3 : Sécurité Spécifique à l'IA (OWASP Top 10 for LLM)
+- [ ] Chapitre 4 : Audit de Code Généré par l'IA & Outils Gratuits (`bandit`, `pip-audit`)
+- [ ] Chapitre 5 : Mini-Projet Final (Rapport d'Audit & Sécurisation Complète)
+
 ---
 
 ## 🏆 Portfolio GitHub (Projets phares à valider)
@@ -95,3 +111,4 @@
 - [ ] **Composition Trimestre 1** (Fin Module 03 : Python + Outils/API + ML) — Note : `__/20`
 - [ ] **Composition Trimestre 2** (Fin Module 06 : Transformers/Fine-Tuning + LLM + RAG) — Note : `__/20`
 - [ ] **Composition Trimestre 3** (Fin Module 08 : Agents/MCP + Déploiement + Gouvernance Entreprise) — Note : `__/20`
+- [ ] **Composition Trimestre 4** (Fin Module 10 : Big Data + Cybersécurité & Audit Final) — Note : `__/20`

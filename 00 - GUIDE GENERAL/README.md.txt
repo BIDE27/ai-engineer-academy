@@ -75,9 +75,10 @@ Progression en 4 niveaux :
 - **Mini-Projet de Module** : Chaque module se termine par une réalisation concrète où je joue le rôle de **Chef de projet / Architecte** (spécifier, piloter l'IA, tester, auditer).
 - **Interrogations Flash** : Régulièrement (fin de chapitre ou début de séance), 3 questions de logique + 1 petit code à auditer sans aide pour vérifier que les acquis tiennent.
 - **Compositions de Fin de Trimestre (Notées sur 20 avec bulletin)** :
-  - **Trimestre 1** (fin du Module 03) : Python + Outils/API + Données/ML
+  - **Trimestre 1** (fin du Module 03) : Python + Outils/API + Data Science/SQL/ML
   - **Trimestre 2** (fin du Module 06) : Transformers/Fine-Tuning + LLM/Evals + RAG
-  - **Trimestre 3** (fin du Module 08) : Agents/MCP + Déploiement + Gouvernance Entreprise & Entretien blanc
+  - **Trimestre 3** (fin du Module 08) : Agents/MCP + Déploiement + Gouvernance Entreprise
+  - **Trimestre 4** (fin du Module 10) : Big Data/Pipelines + Cybersécurité & Audit Final (Entretien blanc complet)
   - Chaque composition évalue : **architecture, audit de code piégé, mini-construction pilotée par IA et justification orale des choix**.
 
 ## 6. Bilan de séance & Sauvegarde (Obligatoire)
@@ -138,6 +139,10 @@ Les dossiers doivent être suivis dans l'ordre, mais à un rythme rapide et orie
 - **06 - RAG ET BASES VECTORIELLES** : Connecter l'IA à ses propres documents et données.
 - **07 - AGENTS IA ET WORKFLOWS AUTOMATISES** : Concevoir des agents autonomes, outils, MCP et automatisations.
 - **08 - DEPLOIEMENT, PRODUIT ET VEILLE IA** : Mettre en ligne une vraie application IA, gérer coûts/sécurité et rester à jour.
+- **09 - BIG DATA ET DATA ENGINEERING** : SQL analytique, Parquet, DuckDB/Polars, Spark/Streaming et pipelines ETL.
+- **10 - CYBERSECURITE ET SECURITE IA** : OWASP Web/API, OWASP LLM Top 10, audit de code IA et DevSecOps.
+
+> 💰 **Engagement Budget 0 €** : Toute la formation se fait avec des outils professionnels **gratuits ou en Free Tier** (Python, Git, DuckDB, Polars, Google Colab gratuit, Hugging Face, Gemini Free Tier, Ollama en local, ChromaDB, n8n local, `bandit`/`pip-audit`). Aucune dépense obligatoire.
 
 ---
 

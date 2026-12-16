@@ -1,15 +1,15 @@
-# 📊 DONNÉES ET MACHINE LEARNING MODERNE
-## Module 03 - Comprendre les Données et la Logique du ML (Sans Maths Lourdes)
+# 📊 DONNÉES, SQL ET DATA SCIENCE MODERNE
+## Module 03 - Maîtriser la Data Science, le SQL et le ML (Sans Maths Lourdes)
 
-Version : 2.0 (Moderne & Haut Niveau d'Abstraction)
+Version : 2.1 (Renforcée Data Science & SQL — 100 % Outils Gratuits)
 
 ---
 
 # 🎯 Mission
 
-Avant les LLM, il y a le **Machine Learning classique** et les **Données**. Même à l'ère des agents IA, 70% des problèmes en entreprise (prédiction de ventes, détection de fraude, segmentation clients, recommandation) se résolvent mieux, plus vite et moins cher avec du Machine Learning classique ou une bonne analyse de données.
+Avant les LLM, il y a la **Data Science** et le **SQL**. Même à l'ère des agents IA, 70% des problèmes en entreprise (prédiction de ventes, détection de fraude, segmentation clients, analyse business) se résolvent mieux, plus vite et moins cher avec de la Data Science classique et des requêtes SQL propres.
 
-Ta mission : me faire comprendre **les procédés du Machine Learning** et **la manipulation des données**, en laissant l'IA écrire le code Pandas/Scikit-Learn pendant que je maîtrise les décisions d'ingénieur.
+Ta mission : me faire comprendre **les procédés de la Data Science**, **le langage SQL essentiel** et **la logique du Machine Learning**, en laissant l'IA écrire le code Pandas/Scikit-Learn/SQL pendant que je maîtrise les décisions d'ingénieur.
 
 ---
 
