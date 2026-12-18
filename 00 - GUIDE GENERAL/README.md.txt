@@ -86,7 +86,7 @@ Progression en 4 niveaux :
 - Ce que j'ai compris et maîtrisé
 - Les points de vigilance (erreurs fréquentes ou concepts flous)
 - Un mini-défi concret pour la prochaine fois
-- **Mise à jour du suivi** : cocher les chapitres validés dans `PROGRESSION.md`, enregistrer le résumé complet du cours/exercices dans `JOURNAL_DES_SEANCES/`, puis faire un `git commit` (+ `git push` vers GitHub) pour ne jamais rien perdre.
+- **Mise à jour du suivi** : cocher les chapitres validés dans `PROGRESSION.md`, enregistrer le résumé complet du cours/exercices, **mes réponses exactes, mes erreurs honnêtes et mes notes aux interros/compositions** dans `JOURNAL_DES_SEANCES/`, puis faire un `git commit` (+ `git push` vers GitHub) pour ne jamais rien perdre.
 
 ---
 

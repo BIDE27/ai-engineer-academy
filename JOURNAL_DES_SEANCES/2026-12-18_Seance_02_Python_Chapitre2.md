@@ -46,19 +46,31 @@
 
 ---
 
-## 📝 Interrogation Flash & Corrigé (19.5/20)
+## 📝 Interrogation Flash — Réponses exactes de l'étudiant & Corrigé (19.5/20)
 
 1. **Différence entre `prix = 5` et `prix = "5"` ?**  
-   - *Corrigé :* `5` est un entier (`int`) sur lequel on peut calculer ; `"5"` est une chaîne de caractères (`str`). ✅
+   - *Réponse d'Augustin :* « `prix = 5` est un entier (`int`) et `prix = "5"` est une chaîne de caractères (`str`). »  
+   - *Évaluation :* ✅ Exact.
 
 2. **Dans `if / elif / else`, si `if` et `elif` sont tous les deux vrais, que fait Python ?**  
-   - *Corrigé :* Python exécute **uniquement le `if`** car il s'arrête au premier bloc vrai. ✅
+   - *Réponse d'Augustin :* « Python exécutera uniquement la condition du `if`, car c'est celle qui vient en premier et elle est vraie. »  
+   - *Évaluation :* ✅ Exact.
 
 3. **Pourquoi un Agent IA utilise-t-il `while` plutôt que `for` ?**  
-   - *Corrigé :* Parce qu'on ne connaît pas à l'avance le nombre d'étapes/requêtes nécessaires pour atteindre le résultat. ✅
+   - *Réponse d'Augustin :* « Parce qu'en IA rien n'est acquis ni déterminé, donc on cherche un résultat dont on ne connaît pas le nombre de requêtes. »  
+   - *Évaluation :* ✅ Exact.
 
 4. **Audit de `temperature = "0.7"` comparé à `0.5` :**  
-   - *Corrigé :* Bug de type (`TypeError`) : `"0.7"` est un `str`. Il faut écrire `temperature = 0.7` (type **`float`**, car nombre à virgule — *attention au petit lapsus "int" dans la réponse, d'où le 19.5/20* 😉). ✅
+   - *Réponse d'Augustin :* « Le bug est au niveau de la variable, car on ne fait pas une opération entre deux types différents. La variable devrait être déclarée en `int` et non en `str` : `temperature = 0.7`. »  
+   - *Évaluation & Corrigé (-0.5 pt) :* La correction `temperature = 0.7` et le diagnostic sont parfaits, mais `0.7` est un **`float`** (nombre décimal) et non un `int` (entier). Note finale : **19.5/20**.
+
+---
+
+## 🔍 Parcours honnête (Points de blocage surmontés pendant la séance)
+- Confusion initiale sur `>=` et `>` dans les conditions (corrigée via l'analogie du budget en euros).
+- Difficulté initiale à séparer *Entrées* et *Décisions* lors de la rédaction autonome du prompt `tri_support.py` (débloquée avec la fiche en 4 blocs).
+- Erreur de logique (`code mort` sur le `else` de `tri_support.py`) comprise et corrigée.
+- Distinction assimilée entre sens du compteur (`+1` vs `-1`) et *indentation*.
 
 ---
 
