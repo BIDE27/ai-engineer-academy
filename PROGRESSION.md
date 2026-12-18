@@ -2,16 +2,16 @@
 
 > **📍 OÙ J'EN SUIS ACTUELLEMENT :**
 > - **Module en cours** : Module 01 — Apprendre Python
-> - **Chapitre en cours** : Chapitre 2 — Données, Variables et Logique de base (`if/else`, boucles)
-> - **Dernière séance** : [2026-12-14 — Séance 01 : Module 01 Chapitre 1 validé (20/20)](JOURNAL_DES_SEANCES/2026-12-14_Seance_01_Python_Chapitre1.md)
-> - **Prochaine action attendue** : Démarrer le cours du Chapitre 2 (types de données, `if/elif/else` et boucles).
+> - **Chapitre en cours** : Chapitre 3 — Collections (Listes & Dictionnaires — le langage de l'IA)
+> - **Dernière séance** : [2026-12-18 — Séance 02 : Module 01 Chapitre 2 validé (19.5/20)](JOURNAL_DES_SEANCES/2026-12-18_Seance_02_Python_Chapitre2.md)
+> - **Prochaine action attendue** : Démarrer le Chapitre 3 (Listes et Dictionnaires).
 
 ---
 
 ## 🎯 Avancement global par module
 
 - [x] **00 - Guide Général & Méthode v2.0** (Plan validé + Règle des 10% + Suivi GitHub)
-- [ ] **01 - Apprendre Python** (En cours — 1/6 chapitres)
+- [ ] **01 - Apprendre Python** (En cours — 2/6 chapitres)
 - [ ] **02 - Outils du Builder et API** (0/5 chapitres)
 - [ ] **03 - Données, SQL et Data Science Moderne** (0/5 chapitres)
 - [ ] **04 - Deep Learning et Transformers** (0/4 chapitres)
@@ -28,8 +28,8 @@
 
 ### 🐍 Module 01 — Apprendre Python
 - [x] Chapitre 1 : Comprendre l'écosystème et exécuter du code *(Validé — 20/20)*
-- [ ] Chapitre 2 : Données, Variables et Logique de base (`if/else`, boucles) *(En cours)*
-- [ ] Chapitre 3 : Collections (Listes & Dictionnaires — le langage de l'IA)
+- [x] Chapitre 2 : Données, Variables et Logique de base (`if/else`, boucles) *(Validé — 19.5/20)*
+- [ ] Chapitre 3 : Collections (Listes & Dictionnaires — le langage de l'IA) *(En cours)*
 - [ ] Chapitre 4 : Fonctions, Modules et Bibliothèques
 - [ ] Chapitre 5 : Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback)
 - [ ] Chapitre 6 : Mini-Projet Final & Validation (Lecture + Pilotage IA)
