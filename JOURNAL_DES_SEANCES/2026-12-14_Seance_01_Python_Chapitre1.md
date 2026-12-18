@@ -38,10 +38,26 @@
 
 ---
 
-## 📝 Interrogation Flash (20/20)
-- Justification de l'utilisation d'une variable (`separateur`) pour éviter la duplication et les erreurs d'oubli.
-- Compréhension du `NameError` si on oublie les guillemets autour d'un texte.
-- Confirmation que les commentaires `#` ne sont pas exécutés/compilés par Python.
+## 📝 Interrogation Flash — Réponses exactes de l'étudiant & Corrigé (20/20)
+
+1. **Pourquoi utiliser `separateur = "--------------------"` dans une variable plutôt que de copier-coller ?**  
+   - *Réponse d'Augustin :* « Car ça vient plus d'une fois sur la même forme. Quand on a du texte qui peut être utilisé plus d'une fois à l'identique, le mettre dans une variable évite de le remettre à chaque fois et évite le risque d'oublier le bon nombre de traits. »  
+   - *Évaluation :* ✅ Exact.
+
+2. **Si j'écris `print(Modèle)` sans guillemets (sans variable définie), que fait Python ?**  
+   - *Réponse d'Augustin :* « Python va directement s'arrêter et afficher un message d'erreur. »  
+   - *Évaluation :* ✅ Exact (`NameError`).
+
+3. **Vrai ou Faux : un commentaire `# ...` peut provoquer une `SyntaxError` s'il contient une faute ?**  
+   - *Réponse d'Augustin :* « Faux, car Python ne compile pas les commentaires `# ...`. »  
+   - *Évaluation :* ✅ Exact. Note finale : **20/20**.
+
+---
+
+## 🔍 Parcours honnête (Erreurs initiales surmontées en Séance 01)
+- Sur l'audit Variation 2, confusion initiale en pensant que `nom_assistant` n'était pas déclarée (alors qu'il manquait une virgule dans `print(...)`).
+- Sur Variation 2-bis, confusion initiale sur `print("Statut : OK")` en pensant qu'il manquait une virgule (alors qu'il n'y a qu'un seul élément, et qu'il manquait une parenthèse fermante à la ligne précédente).
+- **Résultat :** grâce à la boucle de maîtrise, repérage **100 % autonome sans indice** sur Variation 2-ter.
 
 ---
 
