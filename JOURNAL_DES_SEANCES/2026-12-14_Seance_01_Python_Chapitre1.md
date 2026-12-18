@@ -36,6 +36,11 @@
    - Repérage autonome (100 % sans indice) d'un guillemet fermant manquant.
 3. **Variation 3 (Transposer)** : Rédaction autonome d'un prompt (OÙ / QUOI / COMMENT) pour créer `01 - APPRENDRE PYTHON/fiche_systeme.py` affichant un tableau de bord encadré (`modele`, `version`, `statut`), exécuté avec succès.
 
+### 🔍 Parcours honnête (Erreurs initiales surmontées)
+- Sur l'audit Variation 2, confusion initiale en pensant que `nom_assistant` n'était pas déclarée (alors qu'il manquait une virgule dans `print(...)`).
+- Sur Variation 2-bis, confusion initiale sur `print("Statut : OK")` en pensant qu'il manquait une virgule (alors qu'il n'y a qu'un seul élément, et qu'il manquait une parenthèse fermante à la ligne précédente).
+- **Résultat :** grâce à la boucle de maîtrise, repérage **100 % autonome sans indice** sur Variation 2-ter.
+
 ---
 
 ## 📝 Interrogation Flash — Réponses exactes de l'étudiant & Corrigé (20/20)
@@ -51,13 +56,6 @@
 3. **Vrai ou Faux : un commentaire `# ...` peut provoquer une `SyntaxError` s'il contient une faute ?**  
    - *Réponse d'Augustin :* « Faux, car Python ne compile pas les commentaires `# ...`. »  
    - *Évaluation :* ✅ Exact. Note finale : **20/20**.
-
----
-
-## 🔍 Parcours honnête (Erreurs initiales surmontées en Séance 01)
-- Sur l'audit Variation 2, confusion initiale en pensant que `nom_assistant` n'était pas déclarée (alors qu'il manquait une virgule dans `print(...)`).
-- Sur Variation 2-bis, confusion initiale sur `print("Statut : OK")` en pensant qu'il manquait une virgule (alors qu'il n'y a qu'un seul élément, et qu'il manquait une parenthèse fermante à la ligne précédente).
-- **Résultat :** grâce à la boucle de maîtrise, repérage **100 % autonome sans indice** sur Variation 2-ter.
 
 ---
 

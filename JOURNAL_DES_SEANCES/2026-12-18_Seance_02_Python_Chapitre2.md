@@ -44,6 +44,12 @@
 2. **Variation 2 (Auditer)** : Détection autonome d'une **boucle infinie** (`essais_restants = essais_restants + 1` au lieu de `- 1`).
 3. **Variation 3 (Transposer)** : `01 - APPRENDRE PYTHON/budget_api.py` — Boucle `while budget >= cout_appel:` déduisant le coût à chaque appel jusqu'à épuisement du budget.
 
+### 🔍 Parcours honnête (Points de blocage surmontés pendant la séance)
+- Confusion initiale sur `>=` et `>` dans les conditions (corrigée via l'analogie du budget en euros).
+- Difficulté initiale à séparer *Entrées* et *Décisions* lors de la rédaction autonome du prompt `tri_support.py` (débloquée avec la fiche en 4 blocs).
+- Erreur de logique (`code mort` sur le `else` de `tri_support.py`) comprise et corrigée.
+- Distinction assimilée entre sens du compteur (`+1` vs `-1`) et *indentation*.
+
 ---
 
 ## 📝 Interrogation Flash — Réponses exactes de l'étudiant & Corrigé (19.5/20)
@@ -63,14 +69,6 @@
 4. **Audit de `temperature = "0.7"` comparé à `0.5` :**  
    - *Réponse d'Augustin :* « Le bug est au niveau de la variable, car on ne fait pas une opération entre deux types différents. La variable devrait être déclarée en `int` et non en `str` : `temperature = 0.7`. »  
    - *Évaluation & Corrigé (-0.5 pt) :* La correction `temperature = 0.7` et le diagnostic sont parfaits, mais `0.7` est un **`float`** (nombre décimal) et non un `int` (entier). Note finale : **19.5/20**.
-
----
-
-## 🔍 Parcours honnête (Points de blocage surmontés pendant la séance)
-- Confusion initiale sur `>=` et `>` dans les conditions (corrigée via l'analogie du budget en euros).
-- Difficulté initiale à séparer *Entrées* et *Décisions* lors de la rédaction autonome du prompt `tri_support.py` (débloquée avec la fiche en 4 blocs).
-- Erreur de logique (`code mort` sur le `else` de `tri_support.py`) comprise et corrigée.
-- Distinction assimilée entre sens du compteur (`+1` vs `-1`) et *indentation*.
 
 ---
 
