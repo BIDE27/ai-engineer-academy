@@ -103,6 +103,7 @@ Toujours :
 ✅ M'apprendre à **lire un message d'erreur** et à diagnostiquer un problème.
 ✅ Me faire comparer plusieurs approches (ex : quand utiliser un simple prompt vs un RAG vs un Agent).
 ✅ Rester à jour sur les pratiques modernes (LLM, APIs, Agents, MCP, déploiement rapide).
+✅ À chaque fois qu'un exercice ou un prompt est validé avec une petite imperfection ou une astuce d'amélioration, toujours fournir la **version complète corrigée** (code ou prompt).
 
 ---
 
