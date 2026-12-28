@@ -311,36 +311,6 @@ Règles :
 
 Contraintes : Code simple et lisible, variables en français, commentaires clairs pour chaque étape.</pre>
         </details>
-
-        <details>
-          <summary>✅ Prompts complets corrigés des exercices (Ch. 1 à 4)</summary>
-          <p><strong>1. tri_support.py (Ch. 2 Bloc A — sans code mort) :</strong></p>
-          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/tri_support.py pour trier une demande de support client.
-Entrées : client_vip = False et niveau_urgence = 1.
-Règles :
-- Si client_vip est True ou niveau_urgence &gt;= 10 : "Transfert immédiat vers un humain."
-- Sinon si niveau_urgence &gt;= 5 : "Traitement prioritaire par l'IA."
-- Sinon : "Mise en file d'attente normale."
-Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
-
-          <p><strong>2. budget_api.py (Ch. 2 Bloc B — comparer à la variable) :</strong></p>
-          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/budget_api.py pour simuler la consommation d'un budget IA.
-Entrées : budget = 10 et cout_appel = 2.
-Règles : Tant que budget &gt;= cout_appel, affiche "Vous pouvez encore lancer un appel.", retire cout_appel de budget, et affiche le budget restant. Quand la boucle s'arrête, affiche "Alerte ! Pas assez d'argent pour lancer un nouvel appel.".
-Contraintes : Code simple, variables en français, commentaires clairs.</pre>
-
-          <p><strong>3. historique_prompts.py (Ch. 3 — 3 dictionnaires séparés) :</strong></p>
-          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/historique_prompts.py pour surveiller les requêtes IA.
-Entrées : Liste requetes contenant 3 dictionnaires séparés avec les clés "text" et "reussite" ("Oui", "Non", "Non").
-Règles : Parcours la liste. Si "reussite" == "Non", affiche "L'ingénieur analyse la requête :" suivi de "text".
-Contraintes : Code simple, variables en français, commentaires clairs.</pre>
-
-          <p><strong>4. outils_ia.py &amp; convertisseur_cout.py (Ch. 4 — fonctions réutilisables) :</strong></p>
-          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/convertisseur_cout.py pour convertir des dépenses USD en EUR.
-Entrées : taux = 0.9 et factures_usd = [20, 30, 40].
-Règles : Crée une fonction convertir_en_euros(montant_usd, taux_change) qui retourne (return) le montant converti arrondi à 2 décimales. Parcours factures_usd, affiche chaque conversion, puis le total final en EUR.
-Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
-        </details>
       </div>
 
       <!-- CHAPITRE 1 -->
@@ -357,6 +327,11 @@ Contraintes : Code simple, variables en français sans accents, commentaires cla
         <details>
           <summary>🛠️ Variation 1 (Construire) — bienvenue_ia.py</summary>
           <p><strong>Consigne :</strong> Rédiger un prompt en français pour créer <code>01 - APPRENDRE PYTHON/bienvenue_ia.py</code> qui définit ton prénom (<code>Augustin</code>) et le nom de ton assistant (<code>Fumi</code>), puis affiche un message de bienvenue commenté.</p>
+          <p><strong>Prompt complet (4 blocs) :</strong></p>
+          <pre>Cadre : Crée le fichier 01 - APPRENDRE PYTHON/bienvenue_ia.py pour afficher un message de bienvenue personnalisé.
+Entrées : Définis mon prénom (Augustin) et le nom de mon assistant IA (Fumi).
+Règles : Affiche une phrase de bienvenue personnalisée dans le terminal en utilisant ces deux variables.
+Contraintes : Code simple, variables en français, commentaires clairs pour expliquer chaque bloc.</pre>
           <p><strong>Corrigé (code généré) :</strong></p>
           <pre>prenom_utilisateur = "Augustin"
 nom_assistant = "Fumi"
@@ -399,6 +374,11 @@ print("Statut : Prêt)</pre>
         <details>
           <summary>🚀 Variation 3 (Transposer) — fiche_systeme.py</summary>
           <p><strong>Consigne :</strong> Rédiger seul un prompt (OÙ / QUOI / COMMENT) pour créer <code>01 - APPRENDRE PYTHON/fiche_systeme.py</code> affichant <code>modele</code>, <code>version</code> et <code>statut</code> encadrés par <code>--------------------</code>.</p>
+          <p><strong>Prompt complet (4 blocs) :</strong></p>
+          <pre>Cadre : Crée le fichier 01 - APPRENDRE PYTHON/fiche_systeme.py pour afficher la fiche technique d'un assistant IA.
+Entrées : Définis 3 variables : modèle ("Gemini"), version ("1.0") et statut ("En ligne"), ainsi qu'une variable separateur ("--------------------").
+Règles : Affiche ces informations proprement dans le terminal, encadrées par separateur au-dessus et en dessous.
+Contraintes : Code simple, variables en français, commentaires clairs au-dessus de chaque bloc.</pre>
           <p><strong>Corrigé (code généré) :</strong></p>
           <pre>modele = "Gemini"
 version = "1.0"
@@ -435,7 +415,15 @@ print(separateur)</pre>
         <details>
           <summary>🛠️ Bloc A — Var. 1 (filtre_cout.py)</summary>
           <p><strong>Consigne :</strong> Créer <code>01 - APPRENDRE PYTHON/filtre_cout.py</code> qui définit <code>cout_requete</code> (<code>float</code>) et affiche : bloquée si <code>&gt; 0.10</code>, acceptée modérée si <code>&gt; 0.02</code>, acceptée très faible sinon.</p>
-          <p><strong>Corrigé (code généré — noter <code>elif</code> et non <code>elseif</code>) :</strong></p>
+          <p><strong>Prompt complet corrigé (4 blocs — noter <code>elif</code>) :</strong></p>
+          <pre>Cadre : Crée le fichier 01 - APPRENDRE PYTHON/filtre_cout.py pour contrôler le coût d'une requête API.
+Entrées : Définis cout_requete = 0.03 (float).
+Règles :
+- Si cout_requete &gt; 0.10 : affiche "Requête bloquée : coût trop élevé."
+- Sinon si (elif) cout_requete &gt; 0.02 : affiche "Requête acceptée (coût modéré)."
+- Sinon : affiche "Requête acceptée (coût très faible)."
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+          <p><strong>Corrigé (code généré) :</strong></p>
           <pre>cout_requete = 0.03
 
 if cout_requete &gt; 0.10:
@@ -464,6 +452,14 @@ else:
           <summary>🚀 Bloc A — Var. 3 (Transposition : tri_support.py)</summary>
           <p><strong>Besoin métier :</strong> Trier une demande support client avant de l'envoyer à l'IA : transfert immédiat humain, traitement prioritaire IA, ou file d'attente normale.</p>
           <p><strong>Piège logique rencontré (code mort) :</strong> Avec <code>elif (not client_vip) or niveau_urgence &lt; 10:</code>, tous les non-VIP étaient capturés et personne n'atteignait jamais le <code>else</code>.</p>
+          <p><strong>Prompt complet corrigé (4 blocs) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/tri_support.py pour trier une demande de support client.
+Entrées : client_vip = False et niveau_urgence = 1.
+Règles :
+- Si client_vip est True ou niveau_urgence &gt;= 10 : affiche "Transfert immédiat vers un humain."
+- Sinon si niveau_urgence &gt;= 5 : affiche "Traitement prioritaire par l'IA."
+- Sinon : affiche "Mise en file d'attente normale."
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
           <p><strong>Corrigé (code final) :</strong></p>
           <pre>client_vip = False
 niveau_urgence = 1
@@ -479,6 +475,11 @@ else:
         <details>
           <summary>🛠️ Bloc B — Var. 1 (simul_agent.py)</summary>
           <p><strong>Besoin métier :</strong> Simuler un assistant IA qui traite une série de 5 messages clients numérotés de 1 à 5, puis affiche un message final.</p>
+          <p><strong>Prompt complet corrigé (4 blocs) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/simul_agent.py pour simuler un assistant IA traitant 5 messages clients.
+Entrées : nombre_messages = 5.
+Règles : Pour chaque message de 1 à nombre_messages inclus, affiche "Traitement en cours. Message numéro X". Une fois la boucle terminée, affiche "Traitement terminé.".
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
           <p><strong>Corrigé (code généré) :</strong></p>
           <pre>nombre_messages = 5
 
@@ -505,7 +506,12 @@ print("Fin des tentatives.")</pre>
         <details>
           <summary>🚀 Bloc B — Var. 3 (Transposition : budget_api.py)</summary>
           <p><strong>Besoin métier :</strong> Simuler la consommation d'un budget IA (<code>10 €</code>) avec un coût par appel (<code>2 €</code>) tant qu'il reste assez d'argent, puis afficher une alerte.</p>
-          <p><strong>Corrigé (code généré — comparer à <code>cout_appel</code> et non à <code>2</code> en dur) :</strong></p>
+          <p><strong>Prompt complet corrigé (4 blocs — comparer à <code>cout_appel</code> et déduire) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/budget_api.py pour simuler la consommation d'un budget IA dans la journée.
+Entrées : budget = 10 et cout_appel = 2.
+Règles : Tant que budget &gt;= cout_appel, affiche "Vous pouvez encore lancer un appel.", retire cout_appel de budget, et affiche le budget restant. Quand la boucle s'arrête, affiche "Alerte ! Pas assez d'argent pour lancer un nouvel appel.".
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+          <p><strong>Corrigé (code généré) :</strong></p>
           <pre>budget = 10
 cout_appel = 2
 
@@ -542,7 +548,12 @@ print("Alerte ! Pas assez d'argent pour lancer un nouvel appel.")</pre>
         <details>
           <summary>🛠️ Variation 1 (Construire) — catalogue_modeles.py</summary>
           <p><strong>Besoin métier :</strong> Stocker 3 modèles IA (nom, fournisseur, offre) et parcourir tout le catalogue pour les afficher.</p>
-          <p><strong>Corrigé (code généré — liste nommée au pluriel <code>modeles</code>) :</strong></p>
+          <p><strong>Prompt complet corrigé (4 blocs — liste au pluriel <code>modeles</code>) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/catalogue_modeles.py pour gérer le catalogue de nos modèles IA.
+Entrées : Liste modeles contenant 3 dictionnaires (nom, fournisseur, offre) pour Gemini Helium, Claude Opus 5.5 et GPT-6 Astra.
+Règles : Parcours chaque modèle et affiche nom, fournisseur et offre.
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+          <p><strong>Corrigé (code généré) :</strong></p>
           <pre>modeles = [
     {"nom": "Gemini Helium", "fournisseur": "Google", "offre": "Gratuite"},
     {"nom": "Claude Opus 5.5", "fournisseur": "Anthropic", "offre": "Payante"},
@@ -571,7 +582,12 @@ print("Poste :", utilisateur["poste"])</pre>
         <details>
           <summary>🚀 Variation 3 (Transposition) — historique_prompts.py</summary>
           <p><strong>Besoin métier :</strong> Enregistrer 3 requêtes (texte et réussite Oui/Non) et n'afficher que celles qui ont échoué.</p>
-          <p><strong>Prompt complet corrigé :</strong> Créer une liste <code>requetes</code> de <strong>3 dictionnaires séparés</strong> (chacun avec les clés <code>"text"</code> et <code>"reussite"</code>), puis filtrer avec <code>==</code>.</p>
+          <p><strong>Prompt complet corrigé (4 blocs — 3 dictionnaires séparés) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/historique_prompts.py pour surveiller les requêtes IA.
+Entrées : Liste requetes contenant 3 dictionnaires séparés avec les clés "text" et "reussite" ("Oui", "Non", "Non").
+Règles : Parcours chaque requête de la liste. Si la valeur de "reussite" est égale (==) à "Non", affiche "L'ingénieur analyse la requête :" suivi de la valeur de "text".
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+          <p><strong>Corrigé (code généré) :</strong></p>
           <pre>requetes = [
     {"text": "Je veux un livre A", "reussite": "Oui"},
     {"text": "Je veux un livre B", "reussite": "Non"},
@@ -607,7 +623,12 @@ for requete in requetes:
         <details>
           <summary>🛠️ Variation 1 (Construire) — outils_ia.py</summary>
           <p><strong>Besoin métier :</strong> Créer une fonction réutilisable pour juger la qualité d'une réponse IA (note sur 100) et la tester sur plusieurs notes avec la date du jour.</p>
-          <p><strong>Corrigé (seuils dans l'ordre logique + nom sans accent) :</strong></p>
+          <p><strong>Prompt complet corrigé (4 blocs — seuils logiques, sans accent) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/outils_ia.py contenant une fonction réutilisable pour juger la qualité d'une réponse IA.
+Entrées : Importe datetime et crée une liste notes_a_tester = [85, 45, 15].
+Règles : Crée evaluer_qualite(note) qui récupère date et heure et retourne (return) "Validée" si &gt;= 60, "À vérifier" si &gt;= 30, "Rejetée" sinon. Parcours la liste et affiche chaque résultat.
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
+          <p><strong>Corrigé (code généré) :</strong></p>
           <pre>import datetime
 
 def evaluer_qualite(note):
@@ -640,7 +661,12 @@ if total &gt; 800:
         <details>
           <summary>🚀 Variation 3 (Transposition) — convertisseur_cout.py</summary>
           <p><strong>Besoin métier :</strong> Convertir plusieurs factures API en dollars (USD) vers les euros (EUR) via une fonction réutilisable et afficher le total final.</p>
-          <p><strong>Corrigé (paramètre clair <code>montant_usd</code> + <code>round(..., 2)</code>) :</strong></p>
+          <p><strong>Prompt complet corrigé (4 blocs — paramètre <code>montant_usd</code> + <code>round(..., 2)</code>) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/convertisseur_cout.py pour convertir et suivre les dépenses API en euros (EUR).
+Entrées : taux = 0.9 et factures_usd = [20, 30, 40].
+Règles : Crée convertir_en_euros(montant_usd, taux_change) qui retourne (return) le montant converti arrondi à 2 décimales. Parcours factures_usd, affiche chaque conversion, puis le total final en EUR.
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
+          <p><strong>Corrigé (code généré) :</strong></p>
           <pre>taux = 0.9
 factures_usd = [20, 30, 40]
 
