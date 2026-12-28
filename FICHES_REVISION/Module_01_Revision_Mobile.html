@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Révision Mobile — Module 01 Python (Ch. 1 à 4)</title>
+  <title>Révision Mobile QCM — Module 01 Python (Ch. 1 à 4)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,8 +13,10 @@
       --muted: #94a3b8;
       --accent: #38bdf8;
       --ok: #22c55e;
+      --ok-bg: rgba(34, 197, 94, 0.16);
       --warn: #f59e0b;
       --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.16);
       --border: #334155;
       --code-bg: #0b1120;
     }
@@ -27,7 +29,7 @@
       line-height: 1.5;
       padding: 14px;
     }
-    .container { max-width: 720px; margin: 0 auto; }
+    .container { max-width: 740px; margin: 0 auto; }
     header {
       background: linear-gradient(135deg, #1e293b, #0c4a6e);
       border: 1px solid var(--border);
@@ -35,8 +37,8 @@
       padding: 18px;
       margin-bottom: 14px;
     }
-    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
-    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    header h1 { margin: 0 0 6px; font-size: 1.3rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .stats {
       display: flex;
       gap: 8px;
@@ -44,11 +46,11 @@
       margin-top: 12px;
     }
     .pill {
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 4px 10px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--accent);
     }
     .tabs {
@@ -85,14 +87,19 @@
       font-size: 1.05rem;
       color: var(--accent);
     }
-    ul { margin: 6px 0 0; padding-left: 18px; }
-    li { margin-bottom: 5px; font-size: 0.94rem; }
+    .card h3 {
+      margin: 12px 0 6px;
+      font-size: 0.92rem;
+      color: #fde68a;
+    }
+    ul { margin: 4px 0 0; padding-left: 18px; }
+    li { margin-bottom: 5px; font-size: 0.92rem; }
     code {
       background: var(--code-bg);
       color: #7dd3fc;
-      padding: 2px 6px;
-      border-radius: 6px;
-      font-size: 0.88em;
+      padding: 2px 5px;
+      border-radius: 5px;
+      font-size: 0.87em;
     }
     pre {
       background: var(--code-bg);
@@ -100,7 +107,7 @@
       border-radius: 10px;
       padding: 10px;
       overflow-x: auto;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: #e2e8f0;
       margin: 8px 0;
     }
@@ -125,8 +132,6 @@
       color: #0f172a;
       border-color: var(--accent);
     }
-    .btn-ok { background: rgba(34, 197, 94, 0.2); border-color: var(--ok); color: #86efac; }
-    .btn-bad { background: rgba(239, 68, 68, 0.2); border-color: var(--bad); color: #fca5a5; }
     .progress-bar {
       height: 8px;
       background: var(--code-bg);
@@ -152,23 +157,53 @@
       margin-bottom: 8px;
     }
     .q-text {
-      font-size: 1.03rem;
+      font-size: 1.02rem;
       font-weight: 600;
       margin: 6px 0 12px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.93rem;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok);
+      color: #bbf7d0;
+      font-weight: 600;
+    }
+    .opt-btn.wrong {
+      background: var(--bad-bg);
+      border-color: var(--bad);
+      color: #fecaca;
     }
     .answer-box {
       background: var(--code-bg);
       border-left: 4px solid var(--ok);
       border-radius: 8px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      font-size: 0.94rem;
+      padding: 11px 12px;
+      margin-top: 12px;
+      font-size: 0.92rem;
     }
-    .rate-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
+    .answer-box.was-wrong {
+      border-left-color: var(--bad);
     }
     .score-summary {
       text-align: center;
@@ -179,6 +214,19 @@
       font-weight: 800;
       color: var(--ok);
       margin: 6px 0;
+    }
+    details {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #e2e8f0;
     }
     footer {
       text-align: center;
@@ -191,21 +239,21 @@
 <body>
   <div class="container">
     <header>
-      <h1>🐍 Module 01 — Révision Python (Ch. 1 à 4)</h1>
-      <p>Fiche mobile hors-ligne avec Quiz interactif répétable à l'infini.</p>
+      <h1>🐍 Module 01 — Révision QCM (Ch. 1 à 4)</h1>
+      <p>QCM cliquable avec corrigés détaillés + récap complet des Variations & Interros.</p>
       <div class="stats">
         <span class="pill">4/6 chapitres validés</span>
         <span class="pill">Moyenne : 19,63 / 20</span>
-        <span class="pill" id="count-pill">16 questions</span>
+        <span class="pill" id="count-pill">17 QCM</span>
       </div>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" id="tab-quiz" onclick="switchTab('quiz')">🎯 Quiz Interactif</button>
-      <button class="tab-btn" id="tab-recap" onclick="switchTab('recap')">📖 Fiche Récap</button>
+      <button class="tab-btn active" id="tab-quiz" onclick="switchTab('quiz')">🎯 QCM Interactif</button>
+      <button class="tab-btn" id="tab-recap" onclick="switchTab('recap')">📖 Récap & Corrigés</button>
     </div>
 
-    <!-- ONGLET QUIZ -->
+    <!-- ONGLET QCM -->
     <section id="panel-quiz">
       <div class="controls">
         <select id="filter-chap" class="btn" onchange="startQuiz(true)">
@@ -224,80 +272,336 @@
       <div class="card" id="quiz-card"></div>
     </section>
 
-    <!-- ONGLET RECAP -->
+    <!-- ONGLET RECAP COMPLET -->
     <section id="panel-recap" class="hidden">
       <div class="card">
-        <h2>Ch. 1 — Bases, <code>print()</code>, Commentaires & Audit</h2>
+        <h2>Ch. 1 — Bases, <code>print()</code>, Commentaires & Audit (Interro : 20/20)</h2>
+        <h3>Cours essentiel</h3>
         <ul>
           <li>Python est le <strong>chef d'orchestre</strong> qui relie fichiers, APIs et modèles IA.</li>
           <li>Les commentaires <code>#</code> sont ignorés par Python (aucune <code>SyntaxError</code>).</li>
-          <li><code>f"Bonjour {nom}"</code> (f-string) injecte une variable dans un texte.</li>
           <li><strong>Méthode prompt (4 blocs)</strong> : Cadre → Entrées → Règles → Contraintes.</li>
           <li><strong>4 réflexes d'audit</strong> : variable définie ? <code>()</code> fermées ? <code>""</code> fermés ? virgule <code>,</code> entre plusieurs éléments de <code>print()</code> ?</li>
         </ul>
+        <details>
+          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <ul>
+            <li><strong>Var. 1</strong> : <code>bienvenue_ia.py</code> — assistant <code>Fumi</code> pour <code>Augustin</code>.</li>
+            <li><strong>Var. 2</strong> : <code>print("Assistant :" nom_assistant)</code> → <strong>Corrigé :</strong> virgule <code>,</code> manquante (<code>SyntaxError</code>).</li>
+            <li><strong>Var. 2-bis</strong> : <code>print("Modèle actif :", modele</code> → <strong>Corrigé :</strong> parenthèse <code>)</code> manquante.</li>
+            <li><strong>Var. 2-ter</strong> : <code>print("Statut : Prêt)</code> → <strong>Corrigé :</strong> guillemet <code>"</code> fermant manquant.</li>
+            <li><strong>Var. 3</strong> : <code>fiche_systeme.py</code> — tableau de bord encadré (<code>modele</code>, <code>version</code>, <code>statut</code>).</li>
+          </ul>
+        </details>
+        <details>
+          <summary>📝 Interro Flash Ch. 1 (20/20) — Corrigé</summary>
+          <ul>
+            <li><strong>Q1.</strong> Variable <code>separateur</code> → Évite la duplication et les oublis de format.</li>
+            <li><strong>Q2.</strong> <code>print(Modèle)</code> sans guillemets → <code>NameError</code>.</li>
+            <li><strong>Q3.</strong> Faute dans <code># commentaire</code> = <code>SyntaxError</code> ? → <strong>Faux</strong>, Python ignore les commentaires.</li>
+          </ul>
+        </details>
       </div>
 
       <div class="card">
-        <h2>Ch. 2 — Types, Conditions & Boucles</h2>
+        <h2>Ch. 2 — Types, Conditions & Boucles (Interro : 19,5/20)</h2>
+        <h3>Cours essentiel</h3>
         <ul>
           <li><strong>4 types</strong> : <code>str</code> (texte), <code>int</code> (entier), <code>float</code> (décimal avec point), <code>bool</code> (<code>True/False</code>).</li>
-          <li><code>"500" &gt; 1000</code> → <strong><code>TypeError</code></strong> (on ne compare pas <code>str</code> et <code>int</code>).</li>
-          <li>Dans <code>if / elif / else</code>, Python exécute <strong>uniquement le premier bloc vrai</strong>.</li>
-          <li><code>for</code> : nombre d'éléments connu (<code>range(1, 6)</code> donne <code>1..5</code>).</li>
-          <li><code>while</code> : « tant que… » — cœur des <strong>Agents IA</strong>. Toujours aller vers la sortie (<code>+1</code> ou <code>-1</code>) + limite, sinon <strong>boucle infinie</strong> !</li>
+          <li><code>if / elif / else</code> : Python s'arrête au <strong>premier bloc vrai</strong> (attention au <em>code mort</em>).</li>
+          <li><code>for</code> : nombre connu (<code>range(1, 6)</code> = <code>1..5</code>). <code>while</code> : cœur des <strong>Agents IA</strong> (+ limite anti-boucle infinie !).</li>
         </ul>
+        <details>
+          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <ul>
+            <li><strong>Bloc A — Var. 1</strong> : <code>filtre_cout.py</code> (contrôleur de coût API sur <code>float</code>).</li>
+            <li><strong>Bloc A — Var. 2</strong> : <code>tokens = "500"</code> vs <code>1000</code> → <strong>Corrigé :</strong> <code>TypeError</code>, retirer les guillemets.</li>
+            <li><strong>Bloc A — Var. 3</strong> : <code>tri_support.py</code> → <strong>Corrigé code mort :</strong> utiliser <code>elif niveau_urgence &gt;= 5:</code> pour laisser exister le <code>else</code>.</li>
+            <li><strong>Bloc B — Var. 1</strong> : <code>simul_agent.py</code> (boucle <code>for</code> 1 à 5).</li>
+            <li><strong>Bloc B — Var. 2</strong> : <code>essais_restants + 1</code> avec <code>&gt; 0</code> → <strong>Corrigé :</strong> boucle infinie, écrire <code>- 1</code>.</li>
+            <li><strong>Bloc B — Var. 3</strong> : <code>budget_api.py</code> (<code>while budget &gt;= cout_appel:</code> avec déduction du coût).</li>
+          </ul>
+        </details>
+        <details>
+          <summary>📝 Interro Flash Ch. 2 (19,5/20) — Corrigé</summary>
+          <ul>
+            <li><strong>Q1.</strong> <code>5</code> = <code>int</code>, <code>"5"</code> = <code>str</code>.</li>
+            <li><strong>Q2.</strong> <code>if</code> et <code>elif</code> vrais → uniquement le <code>if</code> s'exécute.</li>
+            <li><strong>Q3.</strong> Agent IA = <code>while</code> car nombre d'étapes inconnu à l'avance.</li>
+            <li><strong>Q4.</strong> <code>temperature = "0.7"</code> → corriger en <code>temperature = 0.7</code> (type <strong><code>float</code></strong>, et non <code>int</code>).</li>
+          </ul>
+        </details>
       </div>
 
       <div class="card">
-        <h2>Ch. 3 — Listes, Dictionnaires & JSON</h2>
+        <h2>Ch. 3 — Listes, Dictionnaires & JSON (Interro : 19,5/20)</h2>
+        <h3>Cours essentiel</h3>
         <ul>
-          <li><strong>Liste <code>[...]</code></strong> : ordonnée, index commence à <strong><code>0</code></strong>.</li>
+          <li><strong>Liste <code>[...]</code></strong> : index commence à <strong><code>0</code></strong>.</li>
           <li><strong>Dictionnaire <code>{clé: valeur}</code></strong> : clés <strong>uniques</strong>.</li>
           <li><strong>Liste de dictionnaires</strong> = format <strong>JSON</strong> des APIs LLM.</li>
-          <li><code>=</code> assigne ; <code>==</code> compare.</li>
-          <li>Clé absente dans un dictionnaire → <strong><code>KeyError</code></strong>.</li>
+          <li><code>=</code> assigne ; <code>==</code> compare. Clé absente → <strong><code>KeyError</code></strong>.</li>
         </ul>
+        <details>
+          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <ul>
+            <li><strong>Var. 1</strong> : <code>catalogue_modeles.py</code> — liste <code>modeles</code> (au pluriel) de 3 dictionnaires.</li>
+            <li><strong>Var. 2</strong> : <code>utilisateur["poste"]</code> → <strong>Corrigé :</strong> <code>KeyError: 'poste'</code> (la clé est <code>"role"</code>).</li>
+            <li><strong>Var. 3</strong> : <code>historique_prompts.py</code> — filtrer <code>reussite == "Non"</code> sur 3 dictionnaires séparés.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>📝 Interro Flash Ch. 3 (19,5/20) — Corrigé</summary>
+          <ul>
+            <li><strong>Q1.</strong> Index de <code>"MCP"</code> dans <code>["RAG","Agents","MCP","SQL"]</code> → <strong><code>2</code></strong>.</li>
+            <li><strong>Q2.</strong> Un seul dictionnaire ne peut pas avoir plusieurs fois la même clé.</li>
+            <li><strong>Q3.</strong> <code>modele["cout"]</code> absent → <strong><code>KeyError: 'cout'</code></strong> (et non <code>TypeError</code>).</li>
+            <li><strong>Q4.</strong> Format API LLM équivalent → <strong>JSON</strong>.</li>
+          </ul>
+        </details>
       </div>
 
       <div class="card">
-        <h2>Ch. 4 — Fonctions, <code>return</code> & Modules</h2>
+        <h2>Ch. 4 — Fonctions, <code>return</code> & Modules (Interro : 19,5/20)</h2>
+        <h3>Cours essentiel</h3>
         <ul>
           <li>En IA (<strong>Tool Calling</strong>), chaque outil d'un Agent est une <strong>fonction Python</strong>.</li>
           <li><code>print()</code> affiche ; <code>return</code> renvoie pour réutiliser. Sans <code>return</code> → <strong><code>None</code></strong>.</li>
-          <li><code>import datetime</code>, <code>import json</code>, <code>import os</code> → ne jamais réinventer la roue.</li>
-          <li>Noms sans accents (<code>evaluer_qualite</code>), paramètres explicites, <code>round(..., 2)</code>.</li>
+          <li><code>import datetime</code>, <code>import json</code>, <code>import os</code> → ne pas réinventer la roue.</li>
         </ul>
+        <details>
+          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <ul>
+            <li><strong>Var. 1</strong> : <code>outils_ia.py</code> — <code>evaluer_qualite(note)</code> sur <code>[85, 45, 15]</code> (<code>&gt;= 60</code> Validée, <code>&gt;= 30</code> À vérifier, sinon Rejetée).</li>
+            <li><strong>Var. 2</strong> : <code>doubler_budget()</code> sans <code>return</code> → <strong>Corrigé :</strong> <code>total</code> vaut <code>None</code>, crash à <code>if total &gt; 800:</code>.</li>
+            <li><strong>Var. 3</strong> : <code>convertisseur_cout.py</code> — <code>convertir_en_euros(montant_usd, taux_change)</code> + <code>round(..., 2)</code>.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>📝 Interro Flash Ch. 4 (19,5/20) — Corrigé</summary>
+          <ul>
+            <li><strong>Q1.</strong> Fonction sans <code>return</code> → renvoie <strong><code>None</code></strong>.</li>
+            <li><strong>Q2.</strong> Tool Calling = <strong>une fonction Python</strong>.</li>
+            <li><strong>Q3.</strong> <code>import</code> = réutiliser du code existant sans tout recoder.</li>
+            <li><strong>Q4.</strong> <code>datetime.date.today()</code> sans import → <strong><code>NameError</code></strong>.</li>
+          </ul>
+        </details>
       </div>
     </section>
 
-    <footer>AI Engineer Academy • Révision locale & GitHub • 100 % gratuit</footer>
+    <footer>AI Engineer Academy • QCM & Fiches hors-ligne • 100 % gratuit</footer>
   </div>
 
   <script>
     const QUESTIONS = [
-      { chap: "Ch. 1", q: "À quoi servent les lignes commençant par # en Python ? Peuvent-elles provoquer une SyntaxError ?", code: "", a: "Ce sont des commentaires ignorés par Python (pour documenter le code). Non, elles ne peuvent jamais provoquer de SyntaxError." },
-      { chap: "Ch. 1", q: "Pourquoi mettre une chaîne répétée (comme separateur = '--------------------') dans une variable ?", code: "", a: "Pour éviter la duplication, garder un format identique partout et modifier à un seul endroit si besoin." },
-      { chap: "Ch. 1", q: "Quel est le bug caché dans ce code ?", code: 'print("Assistant :" nom_assistant)', a: "SyntaxError : il manque la virgule entre \"Assistant :\" et nom_assistant." },
-      { chap: "Ch. 1", q: "Quelle est la structure stricte en 4 blocs d'un bon prompt technique ?", code: "", a: "1. Cadre (Où + Pourquoi) → 2. Entrées (données de test) → 3. Règles (SI/SINON) → 4. Contraintes (simplicité, commentaires, français)." },
-      { chap: "Ch. 2", q: "Quelle différence entre prix = 5 et prix = \"5\" ?", code: "", a: "5 est un entier (int) utilisable en calcul ; \"5\" est du texte (str)." },
-      { chap: "Ch. 2", q: "Quel type de données est temperature = 0.7 ?", code: "", a: "C'est un float (nombre décimal avec un point), et non un int !" },
-      { chap: "Ch. 2", q: "Dans if / elif / else, si le if ET le elif sont tous les deux vrais, que fait Python ?", code: "", a: "Python exécute UNIQUEMENT le premier bloc vrai (le if) et saute les suivants." },
-      { chap: "Ch. 2", q: "Pourquoi ce code plante-t-il ?", code: 'tokens = "500"\nif tokens > 1000:\n    print("Trop grand")', a: "TypeError : impossible de comparer un str (\"500\") avec un int (1000)." },
-      { chap: "Ch. 2", q: "Pourquoi un Agent IA utilise-t-il une boucle while plutôt qu'une boucle for ?", code: "", a: "Parce qu'on ne connaît pas à l'avance le nombre d'étapes ou d'appels nécessaires pour atteindre l'objectif." },
-      { chap: "Ch. 2", q: "Quel est le danger critique dans ce code ?", code: 'essais = 3\nwhile essais > 0:\n    print("Essai")\n    essais = essais + 1', a: "Boucle infinie ! Il fallait écrire essais = essais - 1 pour descendre vers 0 (sinon ça brûle du crédit API sans fin)." },
-      { chap: "Ch. 3", q: "Dans outils = [\"RAG\", \"Agents\", \"MCP\", \"SQL\"], que renvoie outils[2] ?", code: "", a: "\"MCP\" (car Python commence à compter à 0 : 0=RAG, 1=Agents, 2=MCP)." },
-      { chap: "Ch. 3", q: "Pourquoi utilise-t-on une liste de dictionnaires pour stocker 3 requêtes ?", code: "", a: "Parce qu'un seul dictionnaire ne peut pas avoir plusieurs clés du même nom (la nouvelle écraserait l'ancienne)." },
-      { chap: "Ch. 3", q: "Quelle erreur exacte provoque ce code ?", code: 'modele = {"nom": "Gemini", "version": 2.0}\nprint(modele["cout"])', a: "KeyError: 'cout' (erreur de clé, car \"cout\" n'existe pas dans le dictionnaire). Ne pas confondre avec TypeError !" },
-      { chap: "Ch. 3", q: "Quel format universel des APIs LLM correspond aux listes et dictionnaires Python ?", code: "", a: "Le format JSON." },
-      { chap: "Ch. 4", q: "Que reçoit resultat = ma_func() si ma_func fait seulement print(...) sans return ?", code: "", a: "Elle reçoit None (rien du tout). print() affiche à l'écran mais ne renvoie rien à la variable." },
-      { chap: "Ch. 4", q: "En IA (Tool Calling), à quelle brique Python correspond un outil donné à un Agent ?", code: "", a: "Une fonction Python (def ...: return ...)." },
-      { chap: "Ch. 4", q: "Que se passe-t-il si on utilise datetime.date.today() sans import datetime ?", code: "", a: "Python plante avec NameError: name 'datetime' is not defined." }
+      {
+        chap: "Ch. 1",
+        q: "À quoi servent les lignes commençant par # en Python ? Peuvent-elles provoquer une SyntaxError ?",
+        code: "",
+        options: [
+          "Ce sont des commentaires ignorés par Python : jamais de SyntaxError.",
+          "Ce sont des instructions prioritaires qui s'exécutent en premier.",
+          "Ce sont des variables spéciales vérifiées par Python.",
+          "Elles provoquent une SyntaxError si elles ont une faute d'orthographe."
+        ],
+        correct: 0,
+        a: "Les lignes # sont des commentaires ignorés par Python (pour documenter le code pour toi et l'IA). Elles ne peuvent jamais provoquer de SyntaxError."
+      },
+      {
+        chap: "Ch. 1",
+        q: "Pourquoi mettre separateur = '--------------------' dans une variable plutôt que de le recopier deux fois ?",
+        code: "",
+        options: [
+          "Parce que Python interdit d'écrire deux fois le même print().",
+          "Pour éviter la duplication, garder un format identique et modifier à un seul endroit.",
+          "Parce que sinon le programme tourne en boucle infinie.",
+          "Pour transformer le texte en nombre entier (int)."
+        ],
+        correct: 1,
+        a: "C'est un principe de propreté : si demain tu veux changer le séparateur, tu modifies une seule ligne et tu évites les oublis de caractères."
+      },
+      {
+        chap: "Ch. 1",
+        q: "Quel est le bug caché dans cette ligne ?",
+        code: 'print("Assistant :" nom_assistant)',
+        options: [
+          "La variable nom_assistant n'existe pas.",
+          "Il manque un point-virgule à la fin.",
+          "Il manque la virgule entre \"Assistant :\" et nom_assistant (SyntaxError).",
+          "Il faut enlever les guillemets autour de \"Assistant :\"."
+        ],
+        correct: 2,
+        a: "SyntaxError : dans print(...), il faut toujours séparer plusieurs éléments par une virgule ,."
+      },
+      {
+        chap: "Ch. 1",
+        q: "Quel est l'ordre strict des 4 blocs d'un bon prompt technique ?",
+        code: "",
+        options: [
+          "Règles → Code → Tests → Budget",
+          "Cadre → Entrées → Règles → Contraintes",
+          "Entrées → Contraintes → Cadre → Règles",
+          "Contraintes → Cadre → Sortie → Commentaires"
+        ],
+        correct: 1,
+        a: "1. Cadre (Où + Pourquoi) → 2. Entrées (données de test) → 3. Règles (SI/SINON) → 4. Contraintes (simplicité, français, commentaires)."
+      },
+      {
+        chap: "Ch. 2",
+        q: "Quelle est la différence entre prix = 5 et prix = \"5\" ?",
+        code: "",
+        options: [
+          "Aucune différence, Python les traite pareil.",
+          "prix = 5 est un float et prix = \"5\" est un int.",
+          "prix = 5 est un entier (int) et prix = \"5\" est du texte (str).",
+          "prix = 5 est un booléen et prix = \"5\" est une liste."
+        ],
+        correct: 2,
+        a: "Les guillemets transforment le 5 en chaîne de caractères (str). On ne peut pas comparer ou additionner directement un str et un int."
+      },
+      {
+        chap: "Ch. 2",
+        q: "Quel est le type exact de temperature = 0.7 ?",
+        code: "",
+        options: ["int", "float", "str", "bool"],
+        correct: 1,
+        a: "0.7 est un nombre décimal (avec un point) : c'est donc un float, et non un int !"
+      },
+      {
+        chap: "Ch. 2",
+        q: "Dans if / elif / else, si le if ET le elif sont tous les deux vrais, que fait Python ?",
+        code: "",
+        options: [
+          "Il exécute le if puis le elif.",
+          "Il exécute uniquement le elif (le dernier vrai).",
+          "Il plante avec une erreur de logique.",
+          "Il exécute uniquement le if (le premier bloc vrai)."
+        ],
+        correct: 3,
+        a: "Python s'arrête toujours au premier bloc vrai (ici le if) et ignore les elif/else suivants."
+      },
+      {
+        chap: "Ch. 2",
+        q: "Pourquoi ce script plante-t-il à l'exécution ?",
+        code: 'tokens = "500"\nif tokens > 1000:\n    print("Trop grand")',
+        options: [
+          "KeyError : la clé tokens n'existe pas.",
+          "TypeError : on ne peut pas comparer un str (\"500\") avec un int (1000).",
+          "NameError : 1000 n'est pas entre guillemets.",
+          "IndentationError sur le print."
+        ],
+        correct: 1,
+        a: "TypeError : il faut enlever les guillemets autour de \"500\" pour comparer deux nombres."
+      },
+      {
+        chap: "Ch. 2",
+        q: "Pourquoi le cœur d'un Agent IA utilise-t-il while plutôt que for ?",
+        code: "",
+        options: [
+          "Parce que while est plus rapide que for.",
+          "Parce qu'on ne connaît pas à l'avance le nombre d'étapes nécessaires.",
+          "Parce que for ne fonctionne pas avec les LLM.",
+          "Parce que while empêche automatiquement les bugs."
+        ],
+        correct: 1,
+        a: "Un agent itère tant que l'objectif n'est pas atteint (avec une limite de sécurité max_etapes pour éviter la boucle infinie !)."
+      },
+      {
+        chap: "Ch. 2",
+        q: "Quel est le danger critique dans ce code ?",
+        code: 'essais = 3\nwhile essais > 0:\n    print("Essai")\n    essais = essais + 1',
+        options: [
+          "Il s'arrête dès le premier tour.",
+          "TypeError entre essais et 1.",
+          "Boucle infinie : il fallait essais = essais - 1 pour descendre vers 0.",
+          "SyntaxError sur le while."
+        ],
+        correct: 2,
+        a: "Avec + 1, essais monte (3 → 4 → 5...) et reste toujours > 0 : boucle infinie qui peut vider un crédit API !"
+      },
+      {
+        chap: "Ch. 3",
+        q: "Dans outils = [\"RAG\", \"Agents\", \"MCP\", \"SQL\"], que renvoie outils[2] ?",
+        code: "",
+        options: ["\"Agents\"", "\"MCP\"", "\"SQL\"", "KeyError"],
+        correct: 1,
+        a: "Python commence à compter à 0 : 0=\"RAG\", 1=\"Agents\", 2=\"MCP\", 3=\"SQL\"."
+      },
+      {
+        chap: "Ch. 3",
+        q: "Pourquoi utilise-t-on une liste de dictionnaires pour stocker 3 requêtes différentes ?",
+        code: "",
+        options: [
+          "Parce qu'un seul dictionnaire ne peut pas contenir plusieurs clés du même nom.",
+          "Parce qu'une liste ne peut pas contenir de texte.",
+          "Parce que Python interdit d'avoir plus de 2 clés dans un dictionnaire.",
+          "Parce que c'est obligatoire pour utiliser print()."
+        ],
+        correct: 0,
+        a: "Dans un dictionnaire, chaque clé est unique (une nouvelle clé identique écraserait l'ancienne). On met donc 1 dictionnaire par requête dans une liste."
+      },
+      {
+        chap: "Ch. 3",
+        q: "Quelle erreur exacte provoque ce code ?",
+        code: 'modele = {"nom": "Gemini", "version": 2.0}\nprint(modele["cout"])',
+        options: [
+          "TypeError",
+          "NameError",
+          "SyntaxError",
+          "KeyError: 'cout'"
+        ],
+        correct: 3,
+        a: "KeyError: 'cout' (erreur de clé, car \"cout\" n'est pas dans le dictionnaire). Ne pas confondre avec TypeError !"
+      },
+      {
+        chap: "Ch. 3",
+        q: "Quel format universel utilisé par les APIs de LLM ressemble exactement aux listes/dictionnaires Python ?",
+        code: "",
+        options: ["PDF", "JSON", "PNG", "MP4"],
+        correct: 1,
+        a: "Le JSON est le format standard d'échange avec les APIs d'IA (structures clé/valeur et listes)."
+      },
+      {
+        chap: "Ch. 4",
+        q: "Que reçoit resultat = ma_func() si ma_func fait uniquement print(...) sans return ?",
+        code: "",
+        options: [
+          "Le texte affiché par print()",
+          "True",
+          "None (rien)",
+          "0"
+        ],
+        correct: 2,
+        a: "print() affiche à l'écran pour l'humain mais ne renvoie rien au programme : resultat vaut None."
+      },
+      {
+        chap: "Ch. 4",
+        q: "En IA (Tool Calling), à quelle brique Python correspond chaque outil donné à un Agent ?",
+        code: "",
+        options: ["Un commentaire #", "Une fonction Python (def)", "Un float", "Une boucle infinie"],
+        correct: 1,
+        a: "Chaque outil qu'un Agent IA appelle (recherche, calcul, base de données) est une fonction Python avec paramètres et return."
+      },
+      {
+        chap: "Ch. 4",
+        q: "Que se passe-t-il si on exécute aujourdhui = datetime.date.today() sans import datetime ?",
+        code: "",
+        options: [
+          "Python importe datetime automatiquement.",
+          "NameError: name 'datetime' is not defined.",
+          "La variable vaut None.",
+          "KeyError: 'datetime'."
+        ],
+        correct: 1,
+        a: "Il faut toujours importer un module avec import datetime avant de pouvoir utiliser ses fonctions."
+      }
     ];
 
     let deck = [];
     let idx = 0;
-    let known = 0;
-    let reviewLater = [];
+    let score = 0;
+    let missed = [];
+    let answered = false;
 
     function shuffle(arr) {
       const a = [...arr];
@@ -317,16 +621,14 @@
 
     function startQuiz(shouldShuffle, customDeck = null) {
       const filter = document.getElementById("filter-chap").value;
-      if (customDeck) {
-        deck = shouldShuffle ? shuffle(customDeck) : [...customDeck];
-      } else {
-        const base = filter === "all" ? QUESTIONS : QUESTIONS.filter(x => x.chap === filter);
-        deck = shouldShuffle ? shuffle(base) : [...base];
-      }
+      const base = customDeck
+        ? [...customDeck]
+        : (filter === "all" ? QUESTIONS : QUESTIONS.filter(x => x.chap === filter));
+      deck = shouldShuffle ? shuffle(base) : base;
       idx = 0;
-      known = 0;
-      reviewLater = [];
-      document.getElementById("count-pill").textContent = deck.length + " questions";
+      score = 0;
+      missed = [];
+      document.getElementById("count-pill").textContent = deck.length + " QCM";
       renderCard();
     }
 
@@ -334,25 +636,27 @@
       const card = document.getElementById("quiz-card");
       const status = document.getElementById("quiz-status");
       const fill = document.getElementById("progress-fill");
+      answered = false;
 
       if (idx >= deck.length) {
-        const pct = deck.length ? Math.round((known / deck.length) * 100) : 0;
+        const pct = deck.length ? Math.round((score / deck.length) * 100) : 0;
+        const note20 = deck.length ? ((score / deck.length) * 20).toFixed(1) : "0";
         fill.style.width = "100%";
         status.textContent = "Session terminée !";
-        let retryBtn = "";
-        if (reviewLater.length > 0) {
-          retryBtn = `<button class="btn btn-primary" onclick="retryMissed()">🔁 Revoir mes ${reviewLater.length} question(s) à consolider</button>`;
-        }
+        const retryBtn = missed.length > 0
+          ? `<button class="btn btn-primary" onclick="retryMissed()">🔁 Revoir mes ${missed.length} erreur(s)</button>`
+          : "";
         card.innerHTML = `
           <div class="score-summary">
-            <div style="color: var(--muted)">Score de révision</div>
-            <div class="score-big">${known} / ${deck.length} (${pct}%)</div>
-            <p style="color: var(--muted); font-size: 0.92rem;">
-              ${reviewLater.length === 0 ? "Parfait ! Toutes les notions sont maîtrisées ! 🏆" : "Reprends uniquement celles à revoir ou relance un tour complet."}
+            <div style="color: var(--muted)">Score final</div>
+            <div class="score-big">${score} / ${deck.length} (${pct}%)</div>
+            <div style="font-size: 1.05rem; color: var(--accent); margin-bottom: 8px;">Équivalent : <strong>${note20} / 20</strong></div>
+            <p style="color: var(--muted); font-size: 0.9rem;">
+              ${missed.length === 0 ? "Sans faute ! Tu maîtrises tout ! 🏆" : "Reprends tes erreurs ou relance un nouveau tour mélangé."}
             </p>
             <div class="controls" style="justify-content:center; margin-top: 14px;">
               ${retryBtn}
-              <button class="btn" onclick="startQuiz(true)">🔀 Nouveau tour complet</button>
+              <button class="btn" onclick="startQuiz(true)">🔀 Recommencer à zéro</button>
             </div>
           </div>
         `;
@@ -361,44 +665,64 @@
 
       const item = deck[idx];
       fill.style.width = Math.round((idx / deck.length) * 100) + "%";
-      status.textContent = `Question ${idx + 1} sur ${deck.length} • Maîtrisées : ${known}`;
+      status.textContent = `Question ${idx + 1} / ${deck.length} • Score : ${score}`;
 
       const codeHtml = item.code ? `<pre>${item.code.replace(/</g, "&lt;")}</pre>` : "";
+      const letters = ["A", "B", "C", "D"];
+      const optsHtml = item.options.map((opt, i) =>
+        `<button class="opt-btn" id="opt-${i}" onclick="selectOption(${i})"><strong>${letters[i]}.</strong> ${opt.replace(/</g, "&lt;")}</button>`
+      ).join("");
+
       card.innerHTML = `
         <span class="tag">${item.chap}</span>
         <div class="q-text">${item.q}</div>
         ${codeHtml}
-        <button class="btn btn-primary" id="show-btn" onclick="revealAnswer()" style="width:100%;">👁️ Voir la réponse</button>
-        <div id="answer-wrap" class="hidden">
-          <div class="answer-box"><strong>Réponse :</strong> ${item.a}</div>
-          <div class="rate-row">
-            <button class="btn btn-bad" onclick="rate(false)">❌ À revoir</button>
-            <button class="btn btn-ok" onclick="rate(true)">✅ Maîtrisé</button>
-          </div>
-        </div>
+        <div class="options">${optsHtml}</div>
+        <div id="feedback"></div>
       `;
     }
 
-    function revealAnswer() {
-      document.getElementById("show-btn").classList.add("hidden");
-      document.getElementById("answer-wrap").classList.remove("hidden");
+    function selectOption(chosen) {
+      if (answered) return;
+      answered = true;
+      const item = deck[idx];
+      const isRight = chosen === item.correct;
+
+      for (let i = 0; i < item.options.length; i++) {
+        const btn = document.getElementById("opt-" + i);
+        btn.disabled = true;
+        if (i === item.correct) btn.classList.add("correct");
+        else if (i === chosen && !isRight) btn.classList.add("wrong");
+      }
+
+      if (isRight) {
+        score++;
+      } else {
+        missed.push(item);
+      }
+
+      const fb = document.getElementById("feedback");
+      fb.innerHTML = `
+        <div class="answer-box ${isRight ? "" : "was-wrong"}">
+          <strong>${isRight ? "✅ Bonne réponse !" : "❌ Pas tout à fait."}</strong><br/>
+          ${item.a}
+        </div>
+        <button class="btn btn-primary" onclick="nextQuestion()" style="width:100%; margin-top: 10px;">
+          ${idx + 1 < deck.length ? "Question suivante →" : "Voir mon score final →"}
+        </button>
+      `;
     }
 
-    function rate(isOk) {
-      if (isOk) {
-        known++;
-      } else {
-        reviewLater.push(deck[idx]);
-      }
+    function nextQuestion() {
       idx++;
       renderCard();
     }
 
     function retryMissed() {
-      startQuiz(true, reviewLater);
+      startQuiz(true, missed);
     }
 
-    startQuiz(false);
+    startQuiz(true);
   </script>
 </body>
 </html>
