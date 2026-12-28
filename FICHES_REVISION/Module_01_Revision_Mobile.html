@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Révision Mobile — Module 01 Python (Ch. 1 à 4)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #263449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --border: #334155;
+      --code-bg: #0b1120;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 14px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #1e293b, #0c4a6e);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 1.35rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .pill {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .hidden { display: none !important; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--accent);
+    }
+    ul { margin: 6px 0 0; padding-left: 18px; }
+    li { margin-bottom: 5px; font-size: 0.94rem; }
+    code {
+      background: var(--code-bg);
+      color: #7dd3fc;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      margin: 8px 0;
+    }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-ok { background: rgba(34, 197, 94, 0.2); border-color: var(--ok); color: #86efac; }
+    .btn-bad { background: rgba(239, 68, 68, 0.2); border-color: var(--bad); color: #fca5a5; }
+    .progress-bar {
+      height: 8px;
+      background: var(--code-bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #0f172a;
+      background: var(--warn);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .q-text {
+      font-size: 1.03rem;
+      font-weight: 600;
+      margin: 6px 0 12px;
+    }
+    .answer-box {
+      background: var(--code-bg);
+      border-left: 4px solid var(--ok);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 0.94rem;
+    }
+    .rate-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .score-summary {
+      text-align: center;
+      padding: 18px 10px;
+    }
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--ok);
+      margin: 6px 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🐍 Module 01 — Révision Python (Ch. 1 à 4)</h1>
+      <p>Fiche mobile hors-ligne avec Quiz interactif répétable à l'infini.</p>
+      <div class="stats">
+        <span class="pill">4/6 chapitres validés</span>
+        <span class="pill">Moyenne : 19,63 / 20</span>
+        <span class="pill" id="count-pill">16 questions</span>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-quiz" onclick="switchTab('quiz')">🎯 Quiz Interactif</button>
+      <button class="tab-btn" id="tab-recap" onclick="switchTab('recap')">📖 Fiche Récap</button>
+    </div>
+
+    <!-- ONGLET QUIZ -->
+    <section id="panel-quiz">
+      <div class="controls">
+        <select id="filter-chap" class="btn" onchange="startQuiz(true)">
+          <option value="all">Tous les chapitres (1 à 4)</option>
+          <option value="Ch. 1">Chapitre 1 uniquement</option>
+          <option value="Ch. 2">Chapitre 2 uniquement</option>
+          <option value="Ch. 3">Chapitre 3 uniquement</option>
+          <option value="Ch. 4">Chapitre 4 uniquement</option>
+        </select>
+        <button class="btn" onclick="startQuiz(true)">🔀 Mélanger & Recommencer</button>
+      </div>
+
+      <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      <div id="quiz-status" style="color: var(--muted); font-size: 0.85rem; margin-bottom: 8px;"></div>
+
+      <div class="card" id="quiz-card"></div>
+    </section>
+
+    <!-- ONGLET RECAP -->
+    <section id="panel-recap" class="hidden">
+      <div class="card">
+        <h2>Ch. 1 — Bases, <code>print()</code>, Commentaires & Audit</h2>
+        <ul>
+          <li>Python est le <strong>chef d'orchestre</strong> qui relie fichiers, APIs et modèles IA.</li>
+          <li>Les commentaires <code>#</code> sont ignorés par Python (aucune <code>SyntaxError</code>).</li>
+          <li><code>f"Bonjour {nom}"</code> (f-string) injecte une variable dans un texte.</li>
+          <li><strong>Méthode prompt (4 blocs)</strong> : Cadre → Entrées → Règles → Contraintes.</li>
+          <li><strong>4 réflexes d'audit</strong> : variable définie ? <code>()</code> fermées ? <code>""</code> fermés ? virgule <code>,</code> entre plusieurs éléments de <code>print()</code> ?</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Ch. 2 — Types, Conditions & Boucles</h2>
+        <ul>
+          <li><strong>4 types</strong> : <code>str</code> (texte), <code>int</code> (entier), <code>float</code> (décimal avec point), <code>bool</code> (<code>True/False</code>).</li>
+          <li><code>"500" &gt; 1000</code> → <strong><code>TypeError</code></strong> (on ne compare pas <code>str</code> et <code>int</code>).</li>
+          <li>Dans <code>if / elif / else</code>, Python exécute <strong>uniquement le premier bloc vrai</strong>.</li>
+          <li><code>for</code> : nombre d'éléments connu (<code>range(1, 6)</code> donne <code>1..5</code>).</li>
+          <li><code>while</code> : « tant que… » — cœur des <strong>Agents IA</strong>. Toujours aller vers la sortie (<code>+1</code> ou <code>-1</code>) + limite, sinon <strong>boucle infinie</strong> !</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Ch. 3 — Listes, Dictionnaires & JSON</h2>
+        <ul>
+          <li><strong>Liste <code>[...]</code></strong> : ordonnée, index commence à <strong><code>0</code></strong>.</li>
+          <li><strong>Dictionnaire <code>{clé: valeur}</code></strong> : clés <strong>uniques</strong>.</li>
+          <li><strong>Liste de dictionnaires</strong> = format <strong>JSON</strong> des APIs LLM.</li>
+          <li><code>=</code> assigne ; <code>==</code> compare.</li>
+          <li>Clé absente dans un dictionnaire → <strong><code>KeyError</code></strong>.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Ch. 4 — Fonctions, <code>return</code> & Modules</h2>
+        <ul>
+          <li>En IA (<strong>Tool Calling</strong>), chaque outil d'un Agent est une <strong>fonction Python</strong>.</li>
+          <li><code>print()</code> affiche ; <code>return</code> renvoie pour réutiliser. Sans <code>return</code> → <strong><code>None</code></strong>.</li>
+          <li><code>import datetime</code>, <code>import json</code>, <code>import os</code> → ne jamais réinventer la roue.</li>
+          <li>Noms sans accents (<code>evaluer_qualite</code>), paramètres explicites, <code>round(..., 2)</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>AI Engineer Academy • Révision locale & GitHub • 100 % gratuit</footer>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      { chap: "Ch. 1", q: "À quoi servent les lignes commençant par # en Python ? Peuvent-elles provoquer une SyntaxError ?", code: "", a: "Ce sont des commentaires ignorés par Python (pour documenter le code). Non, elles ne peuvent jamais provoquer de SyntaxError." },
+      { chap: "Ch. 1", q: "Pourquoi mettre une chaîne répétée (comme separateur = '--------------------') dans une variable ?", code: "", a: "Pour éviter la duplication, garder un format identique partout et modifier à un seul endroit si besoin." },
+      { chap: "Ch. 1", q: "Quel est le bug caché dans ce code ?", code: 'print("Assistant :" nom_assistant)', a: "SyntaxError : il manque la virgule entre \"Assistant :\" et nom_assistant." },
+      { chap: "Ch. 1", q: "Quelle est la structure stricte en 4 blocs d'un bon prompt technique ?", code: "", a: "1. Cadre (Où + Pourquoi) → 2. Entrées (données de test) → 3. Règles (SI/SINON) → 4. Contraintes (simplicité, commentaires, français)." },
+      { chap: "Ch. 2", q: "Quelle différence entre prix = 5 et prix = \"5\" ?", code: "", a: "5 est un entier (int) utilisable en calcul ; \"5\" est du texte (str)." },
+      { chap: "Ch. 2", q: "Quel type de données est temperature = 0.7 ?", code: "", a: "C'est un float (nombre décimal avec un point), et non un int !" },
+      { chap: "Ch. 2", q: "Dans if / elif / else, si le if ET le elif sont tous les deux vrais, que fait Python ?", code: "", a: "Python exécute UNIQUEMENT le premier bloc vrai (le if) et saute les suivants." },
+      { chap: "Ch. 2", q: "Pourquoi ce code plante-t-il ?", code: 'tokens = "500"\nif tokens > 1000:\n    print("Trop grand")', a: "TypeError : impossible de comparer un str (\"500\") avec un int (1000)." },
+      { chap: "Ch. 2", q: "Pourquoi un Agent IA utilise-t-il une boucle while plutôt qu'une boucle for ?", code: "", a: "Parce qu'on ne connaît pas à l'avance le nombre d'étapes ou d'appels nécessaires pour atteindre l'objectif." },
+      { chap: "Ch. 2", q: "Quel est le danger critique dans ce code ?", code: 'essais = 3\nwhile essais > 0:\n    print("Essai")\n    essais = essais + 1', a: "Boucle infinie ! Il fallait écrire essais = essais - 1 pour descendre vers 0 (sinon ça brûle du crédit API sans fin)." },
+      { chap: "Ch. 3", q: "Dans outils = [\"RAG\", \"Agents\", \"MCP\", \"SQL\"], que renvoie outils[2] ?", code: "", a: "\"MCP\" (car Python commence à compter à 0 : 0=RAG, 1=Agents, 2=MCP)." },
+      { chap: "Ch. 3", q: "Pourquoi utilise-t-on une liste de dictionnaires pour stocker 3 requêtes ?", code: "", a: "Parce qu'un seul dictionnaire ne peut pas avoir plusieurs clés du même nom (la nouvelle écraserait l'ancienne)." },
+      { chap: "Ch. 3", q: "Quelle erreur exacte provoque ce code ?", code: 'modele = {"nom": "Gemini", "version": 2.0}\nprint(modele["cout"])', a: "KeyError: 'cout' (erreur de clé, car \"cout\" n'existe pas dans le dictionnaire). Ne pas confondre avec TypeError !" },
+      { chap: "Ch. 3", q: "Quel format universel des APIs LLM correspond aux listes et dictionnaires Python ?", code: "", a: "Le format JSON." },
+      { chap: "Ch. 4", q: "Que reçoit resultat = ma_func() si ma_func fait seulement print(...) sans return ?", code: "", a: "Elle reçoit None (rien du tout). print() affiche à l'écran mais ne renvoie rien à la variable." },
+      { chap: "Ch. 4", q: "En IA (Tool Calling), à quelle brique Python correspond un outil donné à un Agent ?", code: "", a: "Une fonction Python (def ...: return ...)." },
+      { chap: "Ch. 4", q: "Que se passe-t-il si on utilise datetime.date.today() sans import datetime ?", code: "", a: "Python plante avec NameError: name 'datetime' is not defined." }
+    ];
+
+    let deck = [];
+    let idx = 0;
+    let known = 0;
+    let reviewLater = [];
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function switchTab(tab) {
+      document.getElementById("panel-quiz").classList.toggle("hidden", tab !== "quiz");
+      document.getElementById("panel-recap").classList.toggle("hidden", tab !== "recap");
+      document.getElementById("tab-quiz").classList.toggle("active", tab === "quiz");
+      document.getElementById("tab-recap").classList.toggle("active", tab === "recap");
+    }
+
+    function startQuiz(shouldShuffle, customDeck = null) {
+      const filter = document.getElementById("filter-chap").value;
+      if (customDeck) {
+        deck = shouldShuffle ? shuffle(customDeck) : [...customDeck];
+      } else {
+        const base = filter === "all" ? QUESTIONS : QUESTIONS.filter(x => x.chap === filter);
+        deck = shouldShuffle ? shuffle(base) : [...base];
+      }
+      idx = 0;
+      known = 0;
+      reviewLater = [];
+      document.getElementById("count-pill").textContent = deck.length + " questions";
+      renderCard();
+    }
+
+    function renderCard() {
+      const card = document.getElementById("quiz-card");
+      const status = document.getElementById("quiz-status");
+      const fill = document.getElementById("progress-fill");
+
+      if (idx >= deck.length) {
+        const pct = deck.length ? Math.round((known / deck.length) * 100) : 0;
+        fill.style.width = "100%";
+        status.textContent = "Session terminée !";
+        let retryBtn = "";
+        if (reviewLater.length > 0) {
+          retryBtn = `<button class="btn btn-primary" onclick="retryMissed()">🔁 Revoir mes ${reviewLater.length} question(s) à consolider</button>`;
+        }
+        card.innerHTML = `
+          <div class="score-summary">
+            <div style="color: var(--muted)">Score de révision</div>
+            <div class="score-big">${known} / ${deck.length} (${pct}%)</div>
+            <p style="color: var(--muted); font-size: 0.92rem;">
+              ${reviewLater.length === 0 ? "Parfait ! Toutes les notions sont maîtrisées ! 🏆" : "Reprends uniquement celles à revoir ou relance un tour complet."}
+            </p>
+            <div class="controls" style="justify-content:center; margin-top: 14px;">
+              ${retryBtn}
+              <button class="btn" onclick="startQuiz(true)">🔀 Nouveau tour complet</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const item = deck[idx];
+      fill.style.width = Math.round((idx / deck.length) * 100) + "%";
+      status.textContent = `Question ${idx + 1} sur ${deck.length} • Maîtrisées : ${known}`;
+
+      const codeHtml = item.code ? `<pre>${item.code.replace(/</g, "&lt;")}</pre>` : "";
+      card.innerHTML = `
+        <span class="tag">${item.chap}</span>
+        <div class="q-text">${item.q}</div>
+        ${codeHtml}
+        <button class="btn btn-primary" id="show-btn" onclick="revealAnswer()" style="width:100%;">👁️ Voir la réponse</button>
+        <div id="answer-wrap" class="hidden">
+          <div class="answer-box"><strong>Réponse :</strong> ${item.a}</div>
+          <div class="rate-row">
+            <button class="btn btn-bad" onclick="rate(false)">❌ À revoir</button>
+            <button class="btn btn-ok" onclick="rate(true)">✅ Maîtrisé</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function revealAnswer() {
+      document.getElementById("show-btn").classList.add("hidden");
+      document.getElementById("answer-wrap").classList.remove("hidden");
+    }
+
+    function rate(isOk) {
+      if (isOk) {
+        known++;
+      } else {
+        reviewLater.push(deck[idx]);
+      }
+      idx++;
+      renderCard();
+    }
+
+    function retryMissed() {
+      startQuiz(true, reviewLater);
+    }
+
+    startQuiz(false);
+  </script>
+</body>
+</html>

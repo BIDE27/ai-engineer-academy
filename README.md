@@ -20,6 +20,7 @@ Ce dépôt est conçu pour être **100 % portable** : si je change d'ordinateur 
 - 📍 **Où j'en suis & Checklists** : [PROGRESSION.md](PROGRESSION.md)
 - 📖 **Méthode & Règles pédagogiques** : [00 - GUIDE GENERAL/README.md.txt](00%20-%20GUIDE%20GENERAL/README.md.txt)
 - 📝 **Historique complet des cours** : [JOURNAL_DES_SEANCES/README.md](JOURNAL_DES_SEANCES/README.md)
+- 📱 **Fiches de révision cumulatives & Quiz Mobile** : [FICHES_REVISION/Module_01_Recap_Cumulatif.md](FICHES_REVISION/Module_01_Recap_Cumulatif.md) | [Quiz HTML Mobile](FICHES_REVISION/Module_01_Revision_Mobile.html)
 
 ## 📚 Modules du programme
 
