@@ -284,21 +284,21 @@
           <li><strong>4 réflexes d'audit</strong> : variable définie ? <code>()</code> fermées ? <code>""</code> fermés ? virgule <code>,</code> entre plusieurs éléments de <code>print()</code> ?</li>
         </ul>
         <details>
-          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
           <ul>
-            <li><strong>Var. 1</strong> : <code>bienvenue_ia.py</code> — assistant <code>Fumi</code> pour <code>Augustin</code>.</li>
-            <li><strong>Var. 2</strong> : <code>print("Assistant :" nom_assistant)</code> → <strong>Corrigé :</strong> virgule <code>,</code> manquante (<code>SyntaxError</code>).</li>
-            <li><strong>Var. 2-bis</strong> : <code>print("Modèle actif :", modele</code> → <strong>Corrigé :</strong> parenthèse <code>)</code> manquante.</li>
-            <li><strong>Var. 2-ter</strong> : <code>print("Statut : Prêt)</code> → <strong>Corrigé :</strong> guillemet <code>"</code> fermant manquant.</li>
-            <li><strong>Var. 3</strong> : <code>fiche_systeme.py</code> — tableau de bord encadré (<code>modele</code>, <code>version</code>, <code>statut</code>).</li>
+            <li><strong>Var. 1 (Construire) :</strong> <code>bienvenue_ia.py</code> — prompt OÙ/QUOI/COMMENT pour définir <code>prenom_utilisateur = "Augustin"</code> et <code>nom_assistant = "Fumi"</code>.</li>
+            <li><strong>Var. 2 (Audit) :</strong> <em>Où est l'erreur dans <code>print("Assistant :" nom_assistant)</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque la virgule <code>,</code> entre <code>"Assistant :"</code> et <code>nom_assistant</code> (<code>SyntaxError</code>).</li>
+            <li><strong>Var. 2-bis (Audit) :</strong> <em>Où est l'erreur dans <code>print("Modèle actif :", modele</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque la parenthèse fermante <code>)</code> à la fin (<code>SyntaxError</code>).</li>
+            <li><strong>Var. 2-ter (Audit) :</strong> <em>Où est l'erreur dans <code>print("Statut : Prêt)</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque le guillemet fermant <code>"</code> avant la parenthèse (<code>SyntaxError</code>).</li>
+            <li><strong>Var. 3 (Transposer) :</strong> <code>fiche_systeme.py</code> — tableau de bord encadré (<code>modele</code>, <code>version</code>, <code>statut</code>) avec <code>separateur = "--------------------"</code>.</li>
           </ul>
         </details>
         <details>
-          <summary>📝 Interro Flash Ch. 1 (20/20) — Corrigé</summary>
+          <summary>📝 Interro Flash Ch. 1 (20/20) — Questions & Corrigés exacts</summary>
           <ul>
-            <li><strong>Q1.</strong> Variable <code>separateur</code> → Évite la duplication et les oublis de format.</li>
-            <li><strong>Q2.</strong> <code>print(Modèle)</code> sans guillemets → <code>NameError</code>.</li>
-            <li><strong>Q3.</strong> Faute dans <code># commentaire</code> = <code>SyntaxError</code> ? → <strong>Faux</strong>, Python ignore les commentaires.</li>
+            <li><strong>Q1.</strong> <em>Pourquoi est-ce une bonne pratique d'avoir mis <code>separateur = "--------------------"</code> dans une variable au lieu de copier-coller deux fois ?</em><br/>→ <strong>Corrigé :</strong> Évite la duplication, garantit le même nombre de tirets partout et permet de modifier à un seul endroit.</li>
+            <li><strong>Q2.</strong> <em>Si j'écris <code>print(Modèle)</code> sans guillemets (sans variable définie), que va faire Python ?</em><br/>→ <strong>Corrigé :</strong> Python s'arrête immédiatement avec une <code>NameError: name 'Modèle' is not defined</code>.</li>
+            <li><strong>Q3.</strong> <em>Vrai ou Faux : « Un commentaire <code># ...</code> peut provoquer une <code>SyntaxError</code> s'il contient une faute d'orthographe. »</em><br/>→ <strong>Corrigé :</strong> <strong>Faux</strong>, Python ignore totalement les commentaires <code># ...</code>.</li>
           </ul>
         </details>
       </div>
@@ -312,23 +312,23 @@
           <li><code>for</code> : nombre connu (<code>range(1, 6)</code> = <code>1..5</code>). <code>while</code> : cœur des <strong>Agents IA</strong> (+ limite anti-boucle infinie !).</li>
         </ul>
         <details>
-          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
           <ul>
-            <li><strong>Bloc A — Var. 1</strong> : <code>filtre_cout.py</code> (contrôleur de coût API sur <code>float</code>).</li>
-            <li><strong>Bloc A — Var. 2</strong> : <code>tokens = "500"</code> vs <code>1000</code> → <strong>Corrigé :</strong> <code>TypeError</code>, retirer les guillemets.</li>
-            <li><strong>Bloc A — Var. 3</strong> : <code>tri_support.py</code> → <strong>Corrigé code mort :</strong> utiliser <code>elif niveau_urgence &gt;= 5:</code> pour laisser exister le <code>else</code>.</li>
-            <li><strong>Bloc B — Var. 1</strong> : <code>simul_agent.py</code> (boucle <code>for</code> 1 à 5).</li>
-            <li><strong>Bloc B — Var. 2</strong> : <code>essais_restants + 1</code> avec <code>&gt; 0</code> → <strong>Corrigé :</strong> boucle infinie, écrire <code>- 1</code>.</li>
-            <li><strong>Bloc B — Var. 3</strong> : <code>budget_api.py</code> (<code>while budget &gt;= cout_appel:</code> avec déduction du coût).</li>
+            <li><strong>Bloc A — Var. 1 :</strong> <code>filtre_cout.py</code> (<code>if/elif/else</code> sur <code>cout_requete = 0.03</code> en <code>float</code> ; en Python on écrit <code>elif</code>, pas <code>elseif</code>).</li>
+            <li><strong>Bloc A — Var. 2 (Audit) :</strong> <em>Où est le problème dans <code>tokens_utilisateur = "500"</code> comparé à <code>limite_gratuite = 1000</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>TypeError</code> : on ne compare pas un <code>str</code> et un <code>int</code>. Retirer les guillemets (<code>500</code>).</li>
+            <li><strong>Bloc A — Var. 3 :</strong> <code>tri_support.py</code> — <em>Pourquoi personne n'atteint le <code>else</code> avec <code>elif (not client_vip) or urgence &lt; 10:</code> ?</em><br/>→ <strong>Corrigé (code mort) :</strong> Tous les non-VIP étaient capturés. Remplacer par <code>elif niveau_urgence &gt;= 5:</code>.</li>
+            <li><strong>Bloc B — Var. 1 :</strong> <code>simul_agent.py</code> — boucle <code>for numero in range(1, nombre_messages + 1):</code> simulant 5 messages clients.</li>
+            <li><strong>Bloc B — Var. 2 (Audit) :</strong> <em>Quel est le bug dans <code>essais_restants = 3; while essais_restants &gt; 0: essais_restants = essais_restants + 1</code> ?</em><br/>→ <strong>Corrigé :</strong> Boucle infinie ! Utiliser <code>essais_restants - 1</code> pour descendre vers <code>0</code> (ne pas confondre avec <em>indentation</em>).</li>
+            <li><strong>Bloc B — Var. 3 :</strong> <code>budget_api.py</code> — <code>while budget &gt;= cout_appel:</code> (comparer à la variable, pas à <code>2</code> en dur, et déduire <code>cout_appel</code>).</li>
           </ul>
         </details>
         <details>
-          <summary>📝 Interro Flash Ch. 2 (19,5/20) — Corrigé</summary>
+          <summary>📝 Interro Flash Ch. 2 (19,5/20) — Questions & Corrigés exacts</summary>
           <ul>
-            <li><strong>Q1.</strong> <code>5</code> = <code>int</code>, <code>"5"</code> = <code>str</code>.</li>
-            <li><strong>Q2.</strong> <code>if</code> et <code>elif</code> vrais → uniquement le <code>if</code> s'exécute.</li>
-            <li><strong>Q3.</strong> Agent IA = <code>while</code> car nombre d'étapes inconnu à l'avance.</li>
-            <li><strong>Q4.</strong> <code>temperature = "0.7"</code> → corriger en <code>temperature = 0.7</code> (type <strong><code>float</code></strong>, et non <code>int</code>).</li>
+            <li><strong>Q1.</strong> <em>Quelle est la différence entre <code>prix = 5</code> et <code>prix = "5"</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>5</code> est un entier (<code>int</code>) ; <code>"5"</code> est une chaîne de caractères (<code>str</code>).</li>
+            <li><strong>Q2.</strong> <em>Dans <code>if / elif / else</code>, si le <code>if</code> ET le <code>elif</code> sont vrais, Python exécute-t-il les deux blocs ou un seul ?</em><br/>→ <strong>Corrigé :</strong> Uniquement le <strong><code>if</code></strong> (le premier bloc vrai).</li>
+            <li><strong>Q3.</strong> <em>Pourquoi le cœur d'un Agent IA utilise-t-il <code>while</code> plutôt que <code>for</code> ?</em><br/>→ <strong>Corrigé :</strong> Parce qu'on ne connaît pas à l'avance le nombre d'étapes/requêtes nécessaires.</li>
+            <li><strong>Q4.</strong> <em>Quel est le bug dans <code>temperature = "0.7"</code> comparé à <code>0.5</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>TypeError</code> : remplacer par <code>temperature = 0.7</code> (type <strong><code>float</code></strong>, et non <code>int</code>).</li>
           </ul>
         </details>
       </div>
@@ -343,20 +343,20 @@
           <li><code>=</code> assigne ; <code>==</code> compare. Clé absente → <strong><code>KeyError</code></strong>.</li>
         </ul>
         <details>
-          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
           <ul>
-            <li><strong>Var. 1</strong> : <code>catalogue_modeles.py</code> — liste <code>modeles</code> (au pluriel) de 3 dictionnaires.</li>
-            <li><strong>Var. 2</strong> : <code>utilisateur["poste"]</code> → <strong>Corrigé :</strong> <code>KeyError: 'poste'</code> (la clé est <code>"role"</code>).</li>
-            <li><strong>Var. 3</strong> : <code>historique_prompts.py</code> — filtrer <code>reussite == "Non"</code> sur 3 dictionnaires séparés.</li>
+            <li><strong>Var. 1 :</strong> <code>catalogue_modeles.py</code> — liste <code>modeles</code> (au pluriel) de 3 dictionnaires parcourue avec <code>for modele in modeles:</code>.</li>
+            <li><strong>Var. 2 (Audit) :</strong> <em>Où est le bug dans <code>utilisateur["poste"]</code> (clés : <code>nom</code>, <code>role</code>, <code>budget_restant</code>) ?</em><br/>→ <strong>Corrigé :</strong> <code>KeyError: 'poste'</code> : la clé n'existe pas (la vraie clé est <code>"role"</code>).</li>
+            <li><strong>Var. 3 :</strong> <code>historique_prompts.py</code> — 3 dictionnaires séparés dans une liste <code>requetes</code>, filtrés avec <code>if requete["reussite"] == "Non":</code>.</li>
           </ul>
         </details>
         <details>
-          <summary>📝 Interro Flash Ch. 3 (19,5/20) — Corrigé</summary>
+          <summary>📝 Interro Flash Ch. 3 (19,5/20) — Questions & Corrigés exacts</summary>
           <ul>
-            <li><strong>Q1.</strong> Index de <code>"MCP"</code> dans <code>["RAG","Agents","MCP","SQL"]</code> → <strong><code>2</code></strong>.</li>
-            <li><strong>Q2.</strong> Un seul dictionnaire ne peut pas avoir plusieurs fois la même clé.</li>
-            <li><strong>Q3.</strong> <code>modele["cout"]</code> absent → <strong><code>KeyError: 'cout'</code></strong> (et non <code>TypeError</code>).</li>
-            <li><strong>Q4.</strong> Format API LLM équivalent → <strong>JSON</strong>.</li>
+            <li><strong>Q1.</strong> <em>Dans <code>outils = ["RAG", "Agents", "MCP", "SQL"]</code>, quel est l'index de <code>"MCP"</code> ?</em><br/>→ <strong>Corrigé :</strong> <strong><code>2</code></strong> (<code>0</code>=RAG, <code>1</code>=Agents, <code>2</code>=MCP, <code>3</code>=SQL).</li>
+            <li><strong>Q2.</strong> <em>Pourquoi utilise-t-on une liste de dictionnaires plutôt qu'un seul dictionnaire pour 3 requêtes ayant les mêmes clés ?</em><br/>→ <strong>Corrigé :</strong> Dans un seul dictionnaire, chaque clé est unique (la nouvelle écraserait l'ancienne).</li>
+            <li><strong>Q3.</strong> <em>Que va faire Python sur <code>modele = {"nom": "Gemini", "version": 2.0}</code> puis <code>print(modele["cout"])</code> ?</em><br/>→ <strong>Corrigé :</strong> <strong><code>KeyError: 'cout'</code></strong> (erreur de clé, et non <code>TypeError</code>).</li>
+            <li><strong>Q4.</strong> <em>Quel format de données des APIs LLM ressemble exactement aux listes/dictionnaires Python ?</em><br/>→ <strong>Corrigé :</strong> Le format <strong>JSON</strong>.</li>
           </ul>
         </details>
       </div>
@@ -370,20 +370,20 @@
           <li><code>import datetime</code>, <code>import json</code>, <code>import os</code> → ne pas réinventer la roue.</li>
         </ul>
         <details>
-          <summary>🛠️ Variations & Audits (avec corrigés)</summary>
+          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
           <ul>
-            <li><strong>Var. 1</strong> : <code>outils_ia.py</code> — <code>evaluer_qualite(note)</code> sur <code>[85, 45, 15]</code> (<code>&gt;= 60</code> Validée, <code>&gt;= 30</code> À vérifier, sinon Rejetée).</li>
-            <li><strong>Var. 2</strong> : <code>doubler_budget()</code> sans <code>return</code> → <strong>Corrigé :</strong> <code>total</code> vaut <code>None</code>, crash à <code>if total &gt; 800:</code>.</li>
-            <li><strong>Var. 3</strong> : <code>convertisseur_cout.py</code> — <code>convertir_en_euros(montant_usd, taux_change)</code> + <code>round(..., 2)</code>.</li>
+            <li><strong>Var. 1 :</strong> <code>outils_ia.py</code> — <code>evaluer_qualite(note)</code> sans accent sur <code>[85, 45, 15]</code>.<br/>→ <strong>Corrigé logique :</strong> <code>&gt;= 60</code> Validée, <code>&gt;= 30</code> À vérifier, <code>else</code> Rejetée.</li>
+            <li><strong>Var. 2 (Audit) :</strong> <em>Pourquoi <code>total = doubler_budget(500)</code> puis <code>if total &gt; 800:</code> plante-t-il si la fonction fait seulement <code>print(...)</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque <code>return nouveau</code>. Sans <code>return</code>, <code>total</code> vaut <code>None</code> et Python plante à <code>if total &gt; 800:</code>.</li>
+            <li><strong>Var. 3 :</strong> <code>convertisseur_cout.py</code> — <code>convertir_en_euros(montant_usd, taux_change)</code> retournant <code>round(montant_usd * taux_change, 2)</code>.</li>
           </ul>
         </details>
         <details>
-          <summary>📝 Interro Flash Ch. 4 (19,5/20) — Corrigé</summary>
+          <summary>📝 Interro Flash Ch. 4 (19,5/20) — Questions & Corrigés exacts</summary>
           <ul>
-            <li><strong>Q1.</strong> Fonction sans <code>return</code> → renvoie <strong><code>None</code></strong>.</li>
-            <li><strong>Q2.</strong> Tool Calling = <strong>une fonction Python</strong>.</li>
-            <li><strong>Q3.</strong> <code>import</code> = réutiliser du code existant sans tout recoder.</li>
-            <li><strong>Q4.</strong> <code>datetime.date.today()</code> sans import → <strong><code>NameError</code></strong>.</li>
+            <li><strong>Q1.</strong> <em>Que reçoit <code>resultat = ma_fonction()</code> si <code>ma_fonction</code> utilise uniquement <code>print(...)</code> sans <code>return</code> ?</em><br/>→ <strong>Corrigé :</strong> Elle reçoit <strong><code>None</code></strong> (rien). Le texte s'affiche à l'écran mais n'est pas renvoyé à <code>resultat</code>.</li>
+            <li><strong>Q2.</strong> <em>Quand on donne un outil (Tool Calling) à un Agent IA, à quelle brique Python correspond-il ?</em><br/>→ <strong>Corrigé :</strong> <strong>Une fonction Python</strong> (<code>def ...: return ...</code>).</li>
+            <li><strong>Q3.</strong> <em>Pourquoi utilise-t-on <code>import json</code> ou <code>import datetime</code> plutôt que de tout recoder soi-même ?</em><br/>→ <strong>Corrigé :</strong> Pour ne pas réinventer la roue (bibliothèques déjà écrites, testées et réutilisables).</li>
+            <li><strong>Q4.</strong> <em>Que va faire Python sur <code>aujourdhui = datetime.date.today()</code> sans import ?</em><br/>→ <strong>Corrigé :</strong> <strong><code>NameError: name 'datetime' is not defined</code></strong> (il manque <code>import datetime</code>).</li>
           </ul>
         </details>
       </div>

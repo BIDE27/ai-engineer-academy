@@ -15,18 +15,23 @@
 - **Méthode du prompt technique (4 blocs)** : **Cadre → Entrées → Règles → Contraintes**.
 - **Les 4 réflexes visuels d'audit** : variable définie (`NameError`) ? `()` fermées (`SyntaxError`) ? `""` fermés (`SyntaxError`) ? `,` entre plusieurs éléments dans `print()` (`SyntaxError`) ?
 
-### Variations, Tests & Corrigés
-- **Var. 1 (Construire)** : `bienvenue_ia.py` — message de bienvenue `Fumi` / `Augustin`.
-- **Var. 2 / 2-bis / 2-ter (Audits)** :
-  - `print("Assistant :" nom_assistant)` → **Corrigé :** virgule `,` manquante (`SyntaxError`).
-  - `print("Modèle actif :", modele` → **Corrigé :** parenthèse `)` manquante (`SyntaxError`).
-  - `print("Statut : Prêt)` → **Corrigé :** guillemet `"` manquant (`SyntaxError`).
-- **Var. 3 (Transposer)** : `fiche_systeme.py` — tableau de bord encadré (`modele`, `version`, `statut`).
+### Variations, Tests & Corrigés exacts
+- **Var. 1 (`bienvenue_ia.py`)** : Prompt OÙ / QUOI / COMMENT pour définir `prenom_utilisateur = "Augustin"` et `nom_assistant = "Fumi"` et afficher le message de bienvenue.
+- **Var. 2 (Audit)** — *Question :* Où est l'erreur dans `print("Assistant :" nom_assistant)` ?  
+  - *Corrigé exact :* Il manque la **virgule `,`** entre `"Assistant :"` et `nom_assistant` → **`SyntaxError`**. Version corrigée : `print("Assistant :", nom_assistant)`.
+- **Var. 2-bis (Audit)** — *Question :* Où est l'erreur dans `print("Modèle actif :", modele` ?  
+  - *Corrigé exact :* Il manque la **parenthèse fermante `)`** à la fin → **`SyntaxError`**. Version corrigée : `print("Modèle actif :", modele)`.
+- **Var. 2-ter (Audit)** — *Question :* Où est l'erreur dans `print("Statut : Prêt)` ?  
+  - *Corrigé exact :* Il manque le **guillemet fermant `"`** avant la parenthèse → **`SyntaxError`**. Version corrigée : `print("Statut : Prêt")`.
+- **Var. 3 (`fiche_systeme.py`)** : Tableau de bord encadré affichant `modele`, `version`, `statut` avec `separateur = "--------------------"`.
 
-### Interro Flash Ch. 1 (`20 / 20`) — Corrigé express
-1. Pourquoi `separateur = "--------------------"` ? → Éviter la duplication et garder le même format partout.
-2. `print(Modèle)` sans guillemets ni variable ? → `NameError` (Python s'arrête).
-3. Faute d'orthographe dans `# commentaire` = `SyntaxError` ? → **Faux**, Python ignore les `#`.
+### Interro Flash Ch. 1 (`20 / 20`) — Questions & Corrigés exacts
+1. **Question :** *Dans `fiche_systeme.py`, pourquoi est-ce une bonne pratique d'avoir mis `separateur = "--------------------"` dans une variable au lieu de copier-coller `"--------------------"` deux fois dans les `print` ?*  
+   - **Corrigé :** Parce que ce texte revient à l'identique plusieurs fois : le mettre dans une variable évite la duplication, garantit exactement le même nombre de tirets partout et permet de le modifier à un seul endroit.
+2. **Question :** *Si j'écris `print(Modèle)` sans guillemets (et que `Modèle` n'a pas été défini comme variable), que va faire Python ?*  
+   - **Corrigé :** Python va s'arrêter immédiatement et afficher une erreur **`NameError: name 'Modèle' is not defined`**.
+3. **Question :** *Vrai ou Faux : « Un commentaire `# ...` peut faire planter le programme avec une `SyntaxError` s'il contient une faute d'orthographe. »*  
+   - **Corrigé :** **Faux**, car Python ignore totalement les commentaires `# ...` (ils ne sont ni compilés ni exécutés).
 
 ---
 
@@ -35,21 +40,28 @@
 - **Les 4 types** : `str` (`"texte"`), `int` (`5`), `float` (`0.7`), `bool` (`True`/`False`).
 - **Piège `TypeError`** : `"500"` (`str`) ne se compare pas à `1000` (`int`).
 - **`if / elif / else`** : Python s'arrête **au premier bloc vrai**. Attention au **code mort** (un `elif` trop large qui empêche d'atteindre le `else`).
-- **Boucles** : `for` (nombre connu, `range(1, 6)` donne `1..5`) vs `while` (« tant que… », cœur des **Agents IA**, toujours aller vers la sortie `+1`/`-1` + limite pour éviter la **boucle infinie**).
+- **Boucles** : `for` (nombre connu, `range(1, 6)` donne `1..5`) vs `while` (« tant que… », cœur des **Agents IA**, toujours avancer vers la sortie `+1`/`-1` + limite pour éviter la **boucle infinie**).
 
-### Variations, Tests & Corrigés
-- **Bloc A — Var. 1** : `filtre_cout.py` (`if/elif/else` sur `cout_requete` en `float`).
-- **Bloc A — Var. 2 (Audit)** : `tokens_utilisateur = "500"` vs `1000` → **Corrigé :** `TypeError`, enlever les guillemets (`int`).
-- **Bloc A — Var. 3** : `tri_support.py` — tri tickets support + **Corrigé code mort :** `elif niveau_urgence >= 5:` au lieu de `not client_vip or urgence < 10`.
-- **Bloc B — Var. 1** : `simul_agent.py` — boucle `for` de 1 à 5 messages.
-- **Bloc B — Var. 2 (Audit)** : `essais_restants = essais_restants + 1` avec `while essais_restants > 0:` → **Corrigé :** boucle infinie, utiliser `- 1`.
-- **Bloc B — Var. 3** : `budget_api.py` — boucle `while budget >= cout_appel:` avec déduction du coût à chaque tour.
+### Variations, Tests & Corrigés exacts
+- **Bloc A — Var. 1 (`filtre_cout.py`)** : Contrôleur de coût API (`if/elif/else` sur `cout_requete = 0.03` en `float`). *Note :* en Python, on écrit `elif` (et non `elseif`).
+- **Bloc A — Var. 2 (Audit)** — *Question :* Où est le problème dans `tokens_utilisateur = "500"` comparé à `limite_gratuite = 1000` ?  
+  - *Corrigé exact :* **`TypeError`** : impossible de comparer un `str` (`"500"`) avec un `int` (`1000`). Il faut écrire `tokens_utilisateur = 500`.
+- **Bloc A — Var. 3 (`tri_support.py`)** — *Audit logique :* Avec `elif (not client_vip) or niveau_urgence < 10:`, personne n'atteint jamais le `else` (*code mort*).  
+  - *Corrigé exact :* Utiliser `elif niveau_urgence >= 5:` pour créer 3 vrais paniers (Humain / IA prioritaire 5–9 / File normale 0–4).
+- **Bloc B — Var. 1 (`simul_agent.py`)** : Boucle `for numero in range(1, nombre_messages + 1):` simulant 5 messages clients + message final `"Traitement terminé."`.
+- **Bloc B — Var. 2 (Audit)** — *Question :* Quel est le bug critique dans `essais_restants = 3; while essais_restants > 0: essais_restants = essais_restants + 1` ?  
+  - *Corrigé exact :* **Boucle infinie** ! Il faut écrire `essais_restants = essais_restants - 1` pour descendre vers `0` (et ne pas confondre sens du compteur et *indentation*).
+- **Bloc B — Var. 3 (`budget_api.py`)** : Boucle `while budget >= cout_appel:` comparée à la variable `cout_appel` (et non `2` en dur) et déduisant `budget = budget - cout_appel` à chaque tour.
 
-### Interro Flash Ch. 2 (`19.5 / 20`) — Corrigé express
-1. `prix = 5` vs `prix = "5"` → `int` vs `str`.
-2. `if` ET `elif` vrais → Python exécute **uniquement le `if`**.
-3. Agent IA = `while` plutôt que `for` → Nombre d'étapes inconnu à l'avance.
-4. `temperature = "0.7"` comparé à `0.5` → `TypeError` ; corriger en `temperature = 0.7` (type **`float`**, et non `int`).
+### Interro Flash Ch. 2 (`19.5 / 20`) — Questions & Corrigés exacts
+1. **Question :** *Quelle est la différence entre `prix = 5` et `prix = "5"` ?*  
+   - **Corrigé :** `prix = 5` est un entier (`int`) sur lequel on peut calculer/comparer ; `prix = "5"` est une chaîne de caractères (`str`).
+2. **Question :** *Dans un bloc `if / elif / else`, si la condition du `if` est vraie **et** celle du `elif` est aussi vraie, Python exécute-t-il les deux blocs ou un seul ?*  
+   - **Corrigé :** Python exécute **uniquement le `if`**, car c'est le premier bloc vrai qu'il rencontre.
+3. **Question :** *Pourquoi le cœur d'un Agent IA utilise-t-il une boucle `while` plutôt qu'une boucle `for` ?*  
+   - **Corrigé :** Parce qu'on ne connaît pas à l'avance le nombre d'étapes ou de requêtes nécessaires pour atteindre le résultat.
+4. **Question :** *Quel est le bug dans `temperature = "0.7"` suivi de `if temperature > 0.5:` ?*  
+   - **Corrigé :** `TypeError` : on compare un `str` (`"0.7"`) et un `float` (`0.5`). Version corrigée : `temperature = 0.7` (type **`float`**, car nombre décimal, et non `int`).
 
 ---
 
@@ -61,16 +73,21 @@
 - **`=` vs `==`** : `=` assigne, `==` compare.
 - **Piège `KeyError`** : clé absente d'un dictionnaire.
 
-### Variations, Tests & Corrigés
-- **Var. 1** : `catalogue_modeles.py` — liste de 3 dictionnaires (`modeles`) + boucle `for`. *(Astuce : mettre le nom de la liste au pluriel.)*
-- **Var. 2 (Audit)** : `utilisateur["poste"]` alors que la clé est `"role"` → **Corrigé :** `KeyError: 'poste'`.
-- **Var. 3** : `historique_prompts.py` — filtrer les requêtes où `requete["reussite"] == "Non"`. *(Corrigé : 3 dictionnaires séparés dans une liste.)*
+### Variations, Tests & Corrigés exacts
+- **Var. 1 (`catalogue_modeles.py`)** : Liste `modeles` (au pluriel) de 3 dictionnaires (`nom`, `fournisseur`, `offre`) parcourue avec `for modele in modeles:`.
+- **Var. 2 (Audit)** — *Question :* Où se trouve le bug dans `utilisateur["poste"]` alors que le dictionnaire a `nom`, `role`, `budget_restant` ?  
+  - *Corrigé exact :* **`KeyError: 'poste'`** : la clé `"poste"` n'existe pas dans le dictionnaire (la bonne clé est `"role"`).
+- **Var. 3 (`historique_prompts.py`)** : Liste `requetes` de **3 dictionnaires séparés** (`text`, `reussite`), filtrée avec `if requete["reussite"] == "Non":` *(double égal `==`)*.
 
-### Interro Flash Ch. 3 (`19.5 / 20`) — Corrigé express
-1. Index de `"MCP"` dans `["RAG", "Agents", "MCP", "SQL"]` → **`2`**.
-2. Liste de dictionnaires vs 1 dictionnaire → Un dictionnaire ne peut pas avoir plusieurs fois la même clé.
-3. `modele["cout"]` absent → **`KeyError: 'cout'`** *(et non `TypeError`)*.
-4. Format API LLM équivalent → **JSON**.
+### Interro Flash Ch. 3 (`19.5 / 20`) — Questions & Corrigés exacts
+1. **Question :** *Dans `outils = ["RAG", "Agents", "MCP", "SQL"]`, quel est le numéro de position (index) de `"MCP"` ?*  
+   - **Corrigé :** **`2`** (car `0`=`"RAG"`, `1`=`"Agents"`, `2`=`"MCP"`, `3`=`"SQL"`).
+2. **Question :** *Pourquoi utilise-t-on une liste de dictionnaires plutôt qu'un seul dictionnaire pour stocker 3 requêtes différentes ayant toutes les clés `"text"` et `"reussite"` ?*  
+   - **Corrigé :** Parce que dans un seul dictionnaire, chaque clé doit être unique (sinon la nouvelle écraserait l'ancienne). On crée donc une liste contenant un dictionnaire séparé par requête.
+3. **Question :** *Que va faire Python si on exécute `modele = {"nom": "Gemini", "version": 2.0}` puis `print(modele["cout"])` ?*  
+   - **Corrigé :** Python va planter avec une **`KeyError: 'cout'`** (erreur de clé, car `"cout"` n'existe pas dans le dictionnaire — et non une `TypeError`).
+4. **Question :** *Quel format de données très utilisé par les APIs de LLM ressemble exactement aux dictionnaires et listes Python ?*  
+   - **Corrigé :** Le format **JSON**.
 
 ---
 
@@ -81,13 +98,19 @@
 - **`import`** : réutiliser des bibliothèques existantes (`datetime`, `json`, `os`). Sans `import` → `NameError`.
 - **Bonnes pratiques** : pas d'accent dans les noms (`evaluer_qualite`), paramètres explicites (`montant_usd`), `round(..., 2)`.
 
-### Variations, Tests & Corrigés
-- **Var. 1** : `outils_ia.py` — fonction `evaluer_qualite(note)` avec `datetime` sur `[85, 45, 15]`. *(Corrigé : ordre logique des seuils `>= 60` Validée, `>= 30` À vérifier, sinon Rejetée.)*
-- **Var. 2 (Audit)** : `doubler_budget()` avec `print()` sans `return` → **Corrigé :** `total` vaut `None`, crash à `if total > 800:` (`TypeError`).
-- **Var. 3** : `convertisseur_cout.py` — fonction `convertir_en_euros(montant_usd, taux_change)` sur `[20, 30, 40]` USD + total en EUR.
+### Variations, Tests & Corrigés exacts
+- **Var. 1 (`outils_ia.py`)** : Fonction `evaluer_qualite(note)` (sans accent) avec `datetime`, testée sur `[85, 45, 15]`.  
+  - *Corrigé logique :* `>= 60` Validée, `>= 30` À vérifier, `else` Rejetée (éviter d'inverser les seuils `<= 20` vs `21–59`).
+- **Var. 2 (Audit)** — *Question :* Pourquoi `total = doubler_budget(500)` suivi de `if total > 800:` plante-t-il alors que `doubler_budget` fait `print(...)` ?  
+  - *Corrigé exact :* Il manque `return nouveau`. Sans `return`, `total` vaut **`None`** et Python plante à la ligne **`if total > 800:`** (`TypeError: '>' not supported between instances of 'NoneType' and 'int'`).
+- **Var. 3 (`convertisseur_cout.py`)** : Fonction `convertir_en_euros(montant_usd, taux_change)` retournant `round(montant_usd * taux_change, 2)`, appliquée à `[20, 30, 40]` USD avec calcul du total en EUR (`81.0 EUR`).
 
-### Interro Flash Ch. 4 (`19.5 / 20`) — Corrigé express
-1. `resultat = ma_func()` sans `return` → reçoit **`None`**.
-2. Tool Calling = quelle brique Python ? → **Une fonction**.
-3. Pourquoi `import` ? → Ne pas réinventer la roue.
-4. `datetime.date.today()` sans import → **`NameError`**.
+### Interro Flash Ch. 4 (`19.5 / 20`) — Questions & Corrigés exacts
+1. **Question :** *Que reçoit une variable `resultat = ma_fonction()` si `ma_fonction` utilise uniquement `print(...)` sans `return` ?*  
+   - **Corrigé :** Elle reçoit **`None`** (rien). Le texte s'affiche bien à l'écran, mais il n'est pas renvoyé à la variable `resultat`.
+2. **Question :** *Quand on donne un « outil » (*Tool Calling*) à un Agent IA, à quelle brique Python cet outil correspond-il ?*  
+   - **Corrigé :** **Une fonction Python** (`def ...: return ...`).
+3. **Question :** *Pourquoi utilise-t-on `import json` ou `import datetime` plutôt que de tout recoder soi-même ?*  
+   - **Corrigé :** Pour ne pas réinventer la roue : ce sont des bibliothèques déjà écrites, testées et réutilisables.
+4. **Question :** *Que va faire Python si on exécute `aujourdhui = datetime.date.today()` puis `print(aujourdhui)` sans import ?*  
+   - **Corrigé :** Python va planter avec une **`NameError: name 'datetime' is not defined`** car il manque `import datetime` en haut du fichier.
