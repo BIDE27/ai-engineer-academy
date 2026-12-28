@@ -274,6 +274,7 @@
 
     <!-- ONGLET RECAP COMPLET -->
     <section id="panel-recap" class="hidden">
+      <!-- CHAPITRE 1 -->
       <div class="card">
         <h2>Ch. 1 — Bases, <code>print()</code>, Commentaires & Audit (Interro : 20/20)</h2>
         <h3>Cours essentiel</h3>
@@ -283,26 +284,76 @@
           <li><strong>Méthode prompt (4 blocs)</strong> : Cadre → Entrées → Règles → Contraintes.</li>
           <li><strong>4 réflexes d'audit</strong> : variable définie ? <code>()</code> fermées ? <code>""</code> fermés ? virgule <code>,</code> entre plusieurs éléments de <code>print()</code> ?</li>
         </ul>
+
         <details>
-          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
-          <ul>
-            <li><strong>Var. 1 (Construire) :</strong> <code>bienvenue_ia.py</code> — prompt OÙ/QUOI/COMMENT pour définir <code>prenom_utilisateur = "Augustin"</code> et <code>nom_assistant = "Fumi"</code>.</li>
-            <li><strong>Var. 2 (Audit) :</strong> <em>Où est l'erreur dans <code>print("Assistant :" nom_assistant)</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque la virgule <code>,</code> entre <code>"Assistant :"</code> et <code>nom_assistant</code> (<code>SyntaxError</code>).</li>
-            <li><strong>Var. 2-bis (Audit) :</strong> <em>Où est l'erreur dans <code>print("Modèle actif :", modele</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque la parenthèse fermante <code>)</code> à la fin (<code>SyntaxError</code>).</li>
-            <li><strong>Var. 2-ter (Audit) :</strong> <em>Où est l'erreur dans <code>print("Statut : Prêt)</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque le guillemet fermant <code>"</code> avant la parenthèse (<code>SyntaxError</code>).</li>
-            <li><strong>Var. 3 (Transposer) :</strong> <code>fiche_systeme.py</code> — tableau de bord encadré (<code>modele</code>, <code>version</code>, <code>statut</code>) avec <code>separateur = "--------------------"</code>.</li>
-          </ul>
+          <summary>🛠️ Variation 1 (Construire) — bienvenue_ia.py</summary>
+          <p><strong>Consigne :</strong> Rédiger un prompt en français pour créer <code>01 - APPRENDRE PYTHON/bienvenue_ia.py</code> qui définit ton prénom (<code>Augustin</code>) et le nom de ton assistant (<code>Fumi</code>), puis affiche un message de bienvenue commenté.</p>
+          <p><strong>Corrigé (code généré) :</strong></p>
+          <pre>prenom_utilisateur = "Augustin"
+nom_assistant = "Fumi"
+
+print(f"Bonjour {prenom_utilisateur} ! Je suis {nom_assistant}, ton assistant IA.")
+print("Prêt à construire des systèmes intelligents ensemble ?")</pre>
         </details>
+
+        <details>
+          <summary>🔍 Variations 2 / 2-bis / 2-ter (Audits complets avec code)</summary>
+          <p><strong>Var. 2 — Où est l'erreur dans ce code ?</strong></p>
+          <pre># Fiche de connexion
+version = 1.0
+nom_assistant = "Fumi"
+print("Assistant :" nom_assistant)
+print("Version :", version)</pre>
+          <p><strong>Corrigé :</strong> <code>SyntaxError</code> à la ligne 4 — il manque la <strong>virgule <code>,</code></strong> : <code>print("Assistant :", nom_assistant)</code>.</p>
+
+          <p><strong>Var. 2-bis — Où est le bug dans ce code ?</strong></p>
+          <pre># Journal d'activité
+utilisateur = "Augustin"
+modele = "Gemini"
+
+print("Connexion de :", utilisateur)
+print("Modèle actif :", modele
+print("Statut : OK")</pre>
+          <p><strong>Corrigé :</strong> <code>SyntaxError</code> — il manque la <strong>parenthèse fermante <code>)</code></strong> sur <code>print("Modèle actif :", modele)</code>.</p>
+
+          <p><strong>Var. 2-ter — Où est l'erreur dans ce code ?</strong></p>
+          <pre># Suivi des coûts API
+modele = "Gemini"
+cout_estime = "0.02 euros"
+
+print("Modèle :", modele)
+print("Coût estimé :", cout_estime)
+print("Statut : Prêt)</pre>
+          <p><strong>Corrigé :</strong> <code>SyntaxError</code> — il manque le <strong>guillemet fermant <code>"</code></strong> : <code>print("Statut : Prêt")</code>.</p>
+        </details>
+
+        <details>
+          <summary>🚀 Variation 3 (Transposer) — fiche_systeme.py</summary>
+          <p><strong>Consigne :</strong> Rédiger seul un prompt (OÙ / QUOI / COMMENT) pour créer <code>01 - APPRENDRE PYTHON/fiche_systeme.py</code> affichant <code>modele</code>, <code>version</code> et <code>statut</code> encadrés par <code>--------------------</code>.</p>
+          <p><strong>Corrigé (code généré) :</strong></p>
+          <pre>modele = "Gemini"
+version = "1.0"
+statut = "En ligne"
+separateur = "--------------------"
+
+print(separateur)
+print("Modèle  :", modele)
+print("Version :", version)
+print("Statut  :", statut)
+print(separateur)</pre>
+        </details>
+
         <details>
           <summary>📝 Interro Flash Ch. 1 (20/20) — Questions & Corrigés exacts</summary>
           <ul>
-            <li><strong>Q1.</strong> <em>Pourquoi est-ce une bonne pratique d'avoir mis <code>separateur = "--------------------"</code> dans une variable au lieu de copier-coller deux fois ?</em><br/>→ <strong>Corrigé :</strong> Évite la duplication, garantit le même nombre de tirets partout et permet de modifier à un seul endroit.</li>
+            <li><strong>Q1.</strong> <em>Dans <code>fiche_systeme.py</code>, pourquoi mettre <code>separateur = "--------------------"</code> dans une variable au lieu de copier-coller deux fois ?</em><br/>→ <strong>Corrigé :</strong> Évite la duplication, garantit exactement le même nombre de tirets partout et permet de modifier à un seul endroit.</li>
             <li><strong>Q2.</strong> <em>Si j'écris <code>print(Modèle)</code> sans guillemets (sans variable définie), que va faire Python ?</em><br/>→ <strong>Corrigé :</strong> Python s'arrête immédiatement avec une <code>NameError: name 'Modèle' is not defined</code>.</li>
             <li><strong>Q3.</strong> <em>Vrai ou Faux : « Un commentaire <code># ...</code> peut provoquer une <code>SyntaxError</code> s'il contient une faute d'orthographe. »</em><br/>→ <strong>Corrigé :</strong> <strong>Faux</strong>, Python ignore totalement les commentaires <code># ...</code>.</li>
           </ul>
         </details>
       </div>
 
+      <!-- CHAPITRE 2 -->
       <div class="card">
         <h2>Ch. 2 — Types, Conditions & Boucles (Interro : 19,5/20)</h2>
         <h3>Cours essentiel</h3>
@@ -311,28 +362,104 @@
           <li><code>if / elif / else</code> : Python s'arrête au <strong>premier bloc vrai</strong> (attention au <em>code mort</em>).</li>
           <li><code>for</code> : nombre connu (<code>range(1, 6)</code> = <code>1..5</code>). <code>while</code> : cœur des <strong>Agents IA</strong> (+ limite anti-boucle infinie !).</li>
         </ul>
+
         <details>
-          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
-          <ul>
-            <li><strong>Bloc A — Var. 1 :</strong> <code>filtre_cout.py</code> (<code>if/elif/else</code> sur <code>cout_requete = 0.03</code> en <code>float</code> ; en Python on écrit <code>elif</code>, pas <code>elseif</code>).</li>
-            <li><strong>Bloc A — Var. 2 (Audit) :</strong> <em>Où est le problème dans <code>tokens_utilisateur = "500"</code> comparé à <code>limite_gratuite = 1000</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>TypeError</code> : on ne compare pas un <code>str</code> et un <code>int</code>. Retirer les guillemets (<code>500</code>).</li>
-            <li><strong>Bloc A — Var. 3 :</strong> <code>tri_support.py</code> — <em>Pourquoi personne n'atteint le <code>else</code> avec <code>elif (not client_vip) or urgence &lt; 10:</code> ?</em><br/>→ <strong>Corrigé (code mort) :</strong> Tous les non-VIP étaient capturés. Remplacer par <code>elif niveau_urgence &gt;= 5:</code>.</li>
-            <li><strong>Bloc B — Var. 1 :</strong> <code>simul_agent.py</code> — boucle <code>for numero in range(1, nombre_messages + 1):</code> simulant 5 messages clients.</li>
-            <li><strong>Bloc B — Var. 2 (Audit) :</strong> <em>Quel est le bug dans <code>essais_restants = 3; while essais_restants &gt; 0: essais_restants = essais_restants + 1</code> ?</em><br/>→ <strong>Corrigé :</strong> Boucle infinie ! Utiliser <code>essais_restants - 1</code> pour descendre vers <code>0</code> (ne pas confondre avec <em>indentation</em>).</li>
-            <li><strong>Bloc B — Var. 3 :</strong> <code>budget_api.py</code> — <code>while budget &gt;= cout_appel:</code> (comparer à la variable, pas à <code>2</code> en dur, et déduire <code>cout_appel</code>).</li>
-          </ul>
+          <summary>🛠️ Bloc A — Var. 1 (filtre_cout.py)</summary>
+          <p><strong>Consigne :</strong> Créer <code>01 - APPRENDRE PYTHON/filtre_cout.py</code> qui définit <code>cout_requete</code> (<code>float</code>) et affiche : bloquée si <code>&gt; 0.10</code>, acceptée modérée si <code>&gt; 0.02</code>, acceptée très faible sinon.</p>
+          <p><strong>Corrigé (code généré — noter <code>elif</code> et non <code>elseif</code>) :</strong></p>
+          <pre>cout_requete = 0.03
+
+if cout_requete &gt; 0.10:
+    print("Requête bloquée : coût trop élevé.")
+elif cout_requete &gt; 0.02:
+    print("Requête acceptée (coût modéré).")
+else:
+    print("Requête acceptée (coût très faible).")</pre>
         </details>
+
+        <details>
+          <summary>🔍 Bloc A — Var. 2 (Audit complet avec code)</summary>
+          <p><strong>Question :</strong> Ce script contient un piège classique qui va le faire planter. Où est le problème et pourquoi Python va-t-il bloquer ?</p>
+          <pre># Vérification du nombre de tokens avant appel API
+tokens_utilisateur = "500"
+limite_gratuite = 1000
+
+if tokens_utilisateur &gt; limite_gratuite:
+    print("Limite dépassée !")
+else:
+    print("Requête autorisée.")</pre>
+          <p><strong>Corrigé :</strong> <code>TypeError</code> — <code>tokens_utilisateur</code> est un <strong><code>str</code></strong> (entre guillemets) et <code>limite_gratuite</code> est un <strong><code>int</code></strong>. Il faut écrire <code>tokens_utilisateur = 500</code>.</p>
+        </details>
+
+        <details>
+          <summary>🚀 Bloc A — Var. 3 (Transposition : tri_support.py)</summary>
+          <p><strong>Besoin métier :</strong> Trier une demande support client avant de l'envoyer à l'IA : transfert immédiat humain, traitement prioritaire IA, ou file d'attente normale.</p>
+          <p><strong>Piège logique rencontré (code mort) :</strong> Avec <code>elif (not client_vip) or niveau_urgence &lt; 10:</code>, tous les non-VIP étaient capturés et personne n'atteignait jamais le <code>else</code>.</p>
+          <p><strong>Corrigé (code final) :</strong></p>
+          <pre>client_vip = False
+niveau_urgence = 1
+
+if client_vip or niveau_urgence &gt;= 10:
+    print("Transfert immédiat vers un humain.")
+elif niveau_urgence &gt;= 5:
+    print("Traitement prioritaire par l'IA.")
+else:
+    print("Mise en file d'attente normale.")</pre>
+        </details>
+
+        <details>
+          <summary>🛠️ Bloc B — Var. 1 (simul_agent.py)</summary>
+          <p><strong>Besoin métier :</strong> Simuler un assistant IA qui traite une série de 5 messages clients numérotés de 1 à 5, puis affiche un message final.</p>
+          <p><strong>Corrigé (code généré) :</strong></p>
+          <pre>nombre_messages = 5
+
+for numero in range(1, nombre_messages + 1):
+    print(f"Traitement en cours. Message numéro {numero}")
+
+print("Traitement terminé.")</pre>
+        </details>
+
+        <details>
+          <summary>🔍 Bloc B — Var. 2 (Audit boucle infinie)</summary>
+          <p><strong>Question :</strong> Quel est le bug critique dans ce code et que va-t-il se passer si on l'exécute ?</p>
+          <pre># Boucle de réessai d'une API IA
+essais_restants = 3
+
+while essais_restants &gt; 0:
+    print("Tentative de connexion à l'API...")
+    essais_restants = essais_restants + 1
+
+print("Fin des tentatives.")</pre>
+          <p><strong>Corrigé :</strong> <strong>Boucle infinie !</strong> Avec <code>+ 1</code>, <code>essais_restants</code> monte (<code>3 → 4 → 5...</code>) et reste toujours <code>&gt; 0</code>. Il faut écrire <code>essais_restants = essais_restants - 1</code>. *(Ne pas confondre sens du compteur et indentation.)*</p>
+        </details>
+
+        <details>
+          <summary>🚀 Bloc B — Var. 3 (Transposition : budget_api.py)</summary>
+          <p><strong>Besoin métier :</strong> Simuler la consommation d'un budget IA (<code>10 €</code>) avec un coût par appel (<code>2 €</code>) tant qu'il reste assez d'argent, puis afficher une alerte.</p>
+          <p><strong>Corrigé (code généré — comparer à <code>cout_appel</code> et non à <code>2</code> en dur) :</strong></p>
+          <pre>budget = 10
+cout_appel = 2
+
+while budget &gt;= cout_appel:
+    print("Vous pouvez encore lancer un appel.")
+    budget = budget - cout_appel
+    print("Budget restant :", budget, "euros")
+
+print("Alerte ! Pas assez d'argent pour lancer un nouvel appel.")</pre>
+        </details>
+
         <details>
           <summary>📝 Interro Flash Ch. 2 (19,5/20) — Questions & Corrigés exacts</summary>
           <ul>
             <li><strong>Q1.</strong> <em>Quelle est la différence entre <code>prix = 5</code> et <code>prix = "5"</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>5</code> est un entier (<code>int</code>) ; <code>"5"</code> est une chaîne de caractères (<code>str</code>).</li>
             <li><strong>Q2.</strong> <em>Dans <code>if / elif / else</code>, si le <code>if</code> ET le <code>elif</code> sont vrais, Python exécute-t-il les deux blocs ou un seul ?</em><br/>→ <strong>Corrigé :</strong> Uniquement le <strong><code>if</code></strong> (le premier bloc vrai).</li>
             <li><strong>Q3.</strong> <em>Pourquoi le cœur d'un Agent IA utilise-t-il <code>while</code> plutôt que <code>for</code> ?</em><br/>→ <strong>Corrigé :</strong> Parce qu'on ne connaît pas à l'avance le nombre d'étapes/requêtes nécessaires.</li>
-            <li><strong>Q4.</strong> <em>Quel est le bug dans <code>temperature = "0.7"</code> comparé à <code>0.5</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>TypeError</code> : remplacer par <code>temperature = 0.7</code> (type <strong><code>float</code></strong>, et non <code>int</code>).</li>
+            <li><strong>Q4.</strong> <em>Quel est le bug dans <code>temperature = "0.7"</code> suivi de <code>if temperature &gt; 0.5:</code> ?</em><br/>→ <strong>Corrigé :</strong> <code>TypeError</code> : remplacer par <code>temperature = 0.7</code> (type <strong><code>float</code></strong>, et non <code>int</code>).</li>
           </ul>
         </details>
       </div>
 
+      <!-- CHAPITRE 3 -->
       <div class="card">
         <h2>Ch. 3 — Listes, Dictionnaires & JSON (Interro : 19,5/20)</h2>
         <h3>Cours essentiel</h3>
@@ -342,14 +469,51 @@
           <li><strong>Liste de dictionnaires</strong> = format <strong>JSON</strong> des APIs LLM.</li>
           <li><code>=</code> assigne ; <code>==</code> compare. Clé absente → <strong><code>KeyError</code></strong>.</li>
         </ul>
+
         <details>
-          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
-          <ul>
-            <li><strong>Var. 1 :</strong> <code>catalogue_modeles.py</code> — liste <code>modeles</code> (au pluriel) de 3 dictionnaires parcourue avec <code>for modele in modeles:</code>.</li>
-            <li><strong>Var. 2 (Audit) :</strong> <em>Où est le bug dans <code>utilisateur["poste"]</code> (clés : <code>nom</code>, <code>role</code>, <code>budget_restant</code>) ?</em><br/>→ <strong>Corrigé :</strong> <code>KeyError: 'poste'</code> : la clé n'existe pas (la vraie clé est <code>"role"</code>).</li>
-            <li><strong>Var. 3 :</strong> <code>historique_prompts.py</code> — 3 dictionnaires séparés dans une liste <code>requetes</code>, filtrés avec <code>if requete["reussite"] == "Non":</code>.</li>
-          </ul>
+          <summary>🛠️ Variation 1 (Construire) — catalogue_modeles.py</summary>
+          <p><strong>Besoin métier :</strong> Stocker 3 modèles IA (nom, fournisseur, offre) et parcourir tout le catalogue pour les afficher.</p>
+          <p><strong>Corrigé (code généré — liste nommée au pluriel <code>modeles</code>) :</strong></p>
+          <pre>modeles = [
+    {"nom": "Gemini Helium", "fournisseur": "Google", "offre": "Gratuite"},
+    {"nom": "Claude Opus 5.5", "fournisseur": "Anthropic", "offre": "Payante"},
+    {"nom": "GPT-6 Astra", "fournisseur": "OpenAI", "offre": "Payante"}
+]
+
+for modele in modeles:
+    print("Nom :", modele["nom"], "| Fournisseur :", modele["fournisseur"], "| Offre :", modele["offre"])</pre>
         </details>
+
+        <details>
+          <summary>🔍 Variation 2 (Audit complet avec code)</summary>
+          <p><strong>Question :</strong> Où se trouve le bug dans ce script et pourquoi Python va-t-il planter ?</p>
+          <pre># Profil d'un utilisateur connecté
+utilisateur = {
+    "nom": "Augustin",
+    "role": "Ingénieur IA",
+    "budget_restant": 15.0
+}
+
+print("Utilisateur :", utilisateur["nom"])
+print("Poste :", utilisateur["poste"])</pre>
+          <p><strong>Corrigé :</strong> <code>KeyError: 'poste'</code> — la clé <code>"poste"</code> n'existe pas dans le dictionnaire (la bonne clé est <code>"role"</code>).</p>
+        </details>
+
+        <details>
+          <summary>🚀 Variation 3 (Transposition) — historique_prompts.py</summary>
+          <p><strong>Besoin métier :</strong> Enregistrer 3 requêtes (texte et réussite Oui/Non) et n'afficher que celles qui ont échoué.</p>
+          <p><strong>Prompt complet corrigé :</strong> Créer une liste <code>requetes</code> de <strong>3 dictionnaires séparés</strong> (chacun avec les clés <code>"text"</code> et <code>"reussite"</code>), puis filtrer avec <code>==</code>.</p>
+          <pre>requetes = [
+    {"text": "Je veux un livre A", "reussite": "Oui"},
+    {"text": "Je veux un livre B", "reussite": "Non"},
+    {"text": "Je veux un livre C", "reussite": "Non"}
+]
+
+for requete in requetes:
+    if requete["reussite"] == "Non":
+        print("L'ingénieur analyse la requête :", requete["text"])</pre>
+        </details>
+
         <details>
           <summary>📝 Interro Flash Ch. 3 (19,5/20) — Questions & Corrigés exacts</summary>
           <ul>
@@ -361,6 +525,7 @@
         </details>
       </div>
 
+      <!-- CHAPITRE 4 -->
       <div class="card">
         <h2>Ch. 4 — Fonctions, <code>return</code> & Modules (Interro : 19,5/20)</h2>
         <h3>Cours essentiel</h3>
@@ -369,14 +534,59 @@
           <li><code>print()</code> affiche ; <code>return</code> renvoie pour réutiliser. Sans <code>return</code> → <strong><code>None</code></strong>.</li>
           <li><code>import datetime</code>, <code>import json</code>, <code>import os</code> → ne pas réinventer la roue.</li>
         </ul>
+
         <details>
-          <summary>🛠️ Variations & Audits (Questions & Corrigés exacts)</summary>
-          <ul>
-            <li><strong>Var. 1 :</strong> <code>outils_ia.py</code> — <code>evaluer_qualite(note)</code> sans accent sur <code>[85, 45, 15]</code>.<br/>→ <strong>Corrigé logique :</strong> <code>&gt;= 60</code> Validée, <code>&gt;= 30</code> À vérifier, <code>else</code> Rejetée.</li>
-            <li><strong>Var. 2 (Audit) :</strong> <em>Pourquoi <code>total = doubler_budget(500)</code> puis <code>if total &gt; 800:</code> plante-t-il si la fonction fait seulement <code>print(...)</code> ?</em><br/>→ <strong>Corrigé :</strong> Il manque <code>return nouveau</code>. Sans <code>return</code>, <code>total</code> vaut <code>None</code> et Python plante à <code>if total &gt; 800:</code>.</li>
-            <li><strong>Var. 3 :</strong> <code>convertisseur_cout.py</code> — <code>convertir_en_euros(montant_usd, taux_change)</code> retournant <code>round(montant_usd * taux_change, 2)</code>.</li>
-          </ul>
+          <summary>🛠️ Variation 1 (Construire) — outils_ia.py</summary>
+          <p><strong>Besoin métier :</strong> Créer une fonction réutilisable pour juger la qualité d'une réponse IA (note sur 100) et la tester sur plusieurs notes avec la date du jour.</p>
+          <p><strong>Corrigé (seuils dans l'ordre logique + nom sans accent) :</strong></p>
+          <pre>import datetime
+
+def evaluer_qualite(note):
+    horodatage = datetime.datetime.now().strftime("%d/%m/%Y %H:%M")
+    if note &gt;= 60:
+        return f"[{horodatage}] Note {note}% -&gt; Verdict : Validée"
+    elif note &gt;= 30:
+        return f"[{horodatage}] Note {note}% -&gt; Verdict : À vérifier"
+    else:
+        return f"[{horodatage}] Note {note}% -&gt; Verdict : Rejetée"
+
+for note in [85, 45, 15]:
+    print(evaluer_qualite(note))</pre>
         </details>
+
+        <details>
+          <summary>🔍 Variation 2 (Audit complet avec code)</summary>
+          <p><strong>Question :</strong> Ce script affiche <code>Nouveau budget calculé : 1000</code>, puis plante à <code>if total &gt; 800:</code>. Pourquoi ?</p>
+          <pre>def doubler_budget(budget):
+    nouveau = budget * 2
+    print("Nouveau budget calculé :", nouveau)
+
+total = doubler_budget(500)
+
+if total &gt; 800:
+    print("Budget suffisant !")</pre>
+          <p><strong>Corrigé :</strong> Il manque <code>return nouveau</code> à la fin de la fonction. Sans <code>return</code>, <code>total</code> reçoit <strong><code>None</code></strong>, ce qui provoque une <code>TypeError</code> à la ligne <code>if total &gt; 800:</code>.</p>
+        </details>
+
+        <details>
+          <summary>🚀 Variation 3 (Transposition) — convertisseur_cout.py</summary>
+          <p><strong>Besoin métier :</strong> Convertir plusieurs factures API en dollars (USD) vers les euros (EUR) via une fonction réutilisable et afficher le total final.</p>
+          <p><strong>Corrigé (paramètre clair <code>montant_usd</code> + <code>round(..., 2)</code>) :</strong></p>
+          <pre>taux = 0.9
+factures_usd = [20, 30, 40]
+
+def convertir_en_euros(montant_usd, taux_change):
+    return round(montant_usd * taux_change, 2)
+
+total_euros = 0
+for facture in factures_usd:
+    montant_euros = convertir_en_euros(facture, taux)
+    print(f"{facture} USD -&gt; {montant_euros} EUR")
+    total_euros = total_euros + montant_euros
+
+print("Total en euros :", round(total_euros, 2), "EUR")</pre>
+        </details>
+
         <details>
           <summary>📝 Interro Flash Ch. 4 (19,5/20) — Questions & Corrigés exacts</summary>
           <ul>
