@@ -274,6 +274,75 @@
 
     <!-- ONGLET RECAP COMPLET -->
     <section id="panel-recap" class="hidden">
+      <!-- METHODE PROMPT TECHNIQUE -->
+      <div class="card">
+        <h2>📐 Méthode du Prompt d'Ingénieur (4 Blocs) & Exemples</h2>
+        <ul>
+          <li><strong>1. Cadre (Où + Pourquoi) :</strong> Quel fichier créer/modifier et quel est l'objectif en 1 phrase.</li>
+          <li><strong>2. Entrées (Données de test) :</strong> Quelles informations de départ (ex : <code>montant = 45.0</code>, <code>vip = False</code>).</li>
+          <li><strong>3. Règles (SI ... SINON SI ... SINON ...) :</strong> La logique métier du cas le plus strict au plus normal.</li>
+          <li><strong>4. Contraintes (Comment finir) :</strong> Code simple, variables en français sans accents, commentaires clairs.</li>
+        </ul>
+
+        <details>
+          <summary>📦 Exemple 1 — Calcul de frais de livraison (livraison.py)</summary>
+          <pre>Cadre : Crée le fichier livraison.py pour calculer automatiquement les frais de port d'une commande.
+
+Entrées : Utilise ces données de test en haut du fichier : le montant du panier (45.0 euros) et un indicateur client abonné Premium (False).
+
+Règles :
+- Si le client est abonné Premium, affiche "Livraison gratuite (membre Premium)".
+- Sinon si le montant du panier est supérieur ou égal à 50 euros, affiche "Livraison gratuite (panier &gt;= 50 €)".
+- Sinon, affiche "Frais de livraison : 5.90 €".
+
+Contraintes : Garde le code très simple, variables claires en français et un commentaire au-dessus de chaque bloc.</pre>
+        </details>
+
+        <details>
+          <summary>🛡️ Exemple 2 — Filtre avant appel LLM (moderation.py)</summary>
+          <pre>Cadre : Crée le fichier moderation.py pour vérifier si un message utilisateur peut être envoyé au modèle d'IA.
+
+Entrées : Utilise ces données de test en haut du fichier : nombre de caractères (3200) et utilisateur bloqué (False).
+
+Règles :
+- Si l'utilisateur est bloqué, affiche "Accès refusé : compte suspendu.".
+- Sinon si le message dépasse 2000 caractères, affiche "Message trop long : merci de le raccourcir.".
+- Sinon, affiche "Message valide : envoi au modèle IA.".
+
+Contraintes : Code simple et lisible, variables en français, commentaires clairs pour chaque étape.</pre>
+        </details>
+
+        <details>
+          <summary>✅ Prompts complets corrigés des exercices (Ch. 1 à 4)</summary>
+          <p><strong>1. tri_support.py (Ch. 2 Bloc A — sans code mort) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/tri_support.py pour trier une demande de support client.
+Entrées : client_vip = False et niveau_urgence = 1.
+Règles :
+- Si client_vip est True ou niveau_urgence &gt;= 10 : "Transfert immédiat vers un humain."
+- Sinon si niveau_urgence &gt;= 5 : "Traitement prioritaire par l'IA."
+- Sinon : "Mise en file d'attente normale."
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
+
+          <p><strong>2. budget_api.py (Ch. 2 Bloc B — comparer à la variable) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/budget_api.py pour simuler la consommation d'un budget IA.
+Entrées : budget = 10 et cout_appel = 2.
+Règles : Tant que budget &gt;= cout_appel, affiche "Vous pouvez encore lancer un appel.", retire cout_appel de budget, et affiche le budget restant. Quand la boucle s'arrête, affiche "Alerte ! Pas assez d'argent pour lancer un nouvel appel.".
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+
+          <p><strong>3. historique_prompts.py (Ch. 3 — 3 dictionnaires séparés) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/historique_prompts.py pour surveiller les requêtes IA.
+Entrées : Liste requetes contenant 3 dictionnaires séparés avec les clés "text" et "reussite" ("Oui", "Non", "Non").
+Règles : Parcours la liste. Si "reussite" == "Non", affiche "L'ingénieur analyse la requête :" suivi de "text".
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+
+          <p><strong>4. outils_ia.py &amp; convertisseur_cout.py (Ch. 4 — fonctions réutilisables) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/convertisseur_cout.py pour convertir des dépenses USD en EUR.
+Entrées : taux = 0.9 et factures_usd = [20, 30, 40].
+Règles : Crée une fonction convertir_en_euros(montant_usd, taux_change) qui retourne (return) le montant converti arrondi à 2 décimales. Parcours factures_usd, affiche chaque conversion, puis le total final en EUR.
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
+        </details>
+      </div>
+
       <!-- CHAPITRE 1 -->
       <div class="card">
         <h2>Ch. 1 — Bases, <code>print()</code>, Commentaires & Audit (Interro : 20/20)</h2>
