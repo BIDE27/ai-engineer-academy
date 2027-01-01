@@ -2,16 +2,16 @@
 
 > **📍 OÙ J'EN SUIS ACTUELLEMENT :**
 > - **Module en cours** : Module 01 — Apprendre Python
-> - **Chapitre en cours** : Chapitre 5 — Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback)
-> - **Dernière séance** : [2026-12-26 — Séance 04 : Module 01 Chapitre 4 validé (19.5/20)](JOURNAL_DES_SEANCES/2026-12-26_Seance_04_Python_Chapitre4.md)
-> - **Prochaine action attendue** : Démarrer le Chapitre 5 (lire/écrire des fichiers JSON/CSV, `try/except`, lire une Traceback).
+> - **Chapitre en cours** : Chapitre 6 — Mini-Projet Final & Validation (Lecture + Pilotage IA)
+> - **Dernière séance** : [2027-01-01 — Séance 05 : Module 01 Chapitre 5 validé (20/20)](JOURNAL_DES_SEANCES/2027-01-01_Seance_05_Python_Chapitre5.md)
+> - **Prochaine action attendue** : Réaliser le Mini-Projet Final du Module 01 (et validation) pour passer au Module 02.
 
 ---
 
 ## 🎯 Avancement global par module
 
 - [x] **00 - Guide Général & Méthode v2.0** (Plan validé + Règle des 10% + Suivi GitHub)
-- [ ] **01 - Apprendre Python** (En cours — 4/6 chapitres)
+- [ ] **01 - Apprendre Python** (En cours — 5/6 chapitres)
 - [ ] **02 - Outils du Builder et API** (0/5 chapitres)
 - [ ] **03 - Données, SQL et Data Science Moderne** (0/5 chapitres)
 - [ ] **04 - Deep Learning et Transformers** (0/4 chapitres)
@@ -31,8 +31,8 @@
 - [x] Chapitre 2 : Données, Variables et Logique de base (`if/else`, boucles) *(Validé — 19.5/20)*
 - [x] Chapitre 3 : Collections (Listes & Dictionnaires — le langage de l'IA) *(Validé — 19.5/20)*
 - [x] Chapitre 4 : Fonctions, Modules et Bibliothèques *(Validé — 19.5/20)*
-- [ ] Chapitre 5 : Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback) *(En cours)*
-- [ ] Chapitre 6 : Mini-Projet Final & Validation (Lecture + Pilotage IA)
+- [x] Chapitre 5 : Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback) *(Validé — 20/20)*
+- [ ] Chapitre 6 : Mini-Projet Final & Validation (Lecture + Pilotage IA) *(En cours)*
 
 ### 🛠️ Module 02 — Outils du Builder et API
 - [ ] Chapitre 1 : Le Terminal et les Environnements Virtuels (`uv`/`venv`)

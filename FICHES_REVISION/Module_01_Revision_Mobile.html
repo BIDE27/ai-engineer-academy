@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Révision Mobile QCM — Module 01 Python (Ch. 1 à 4)</title>
+  <title>Révision Mobile QCM — Module 01 Python (Ch. 1 à 5)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -239,12 +239,12 @@
 <body>
   <div class="container">
     <header>
-      <h1>🐍 Module 01 — Révision QCM (Ch. 1 à 4)</h1>
+      <h1>🐍 Module 01 — Révision QCM (Ch. 1 à 5)</h1>
       <p>QCM cliquable avec corrigés détaillés + récap complet des Variations & Interros.</p>
       <div class="stats">
-        <span class="pill">4/6 chapitres validés</span>
-        <span class="pill">Moyenne : 19,63 / 20</span>
-        <span class="pill" id="count-pill">17 QCM</span>
+        <span class="pill">5/6 chapitres validés</span>
+        <span class="pill">Moyenne : 19,70 / 20</span>
+        <span class="pill" id="count-pill">21 QCM</span>
       </div>
     </header>
 
@@ -257,11 +257,12 @@
     <section id="panel-quiz">
       <div class="controls">
         <select id="filter-chap" class="btn" onchange="startQuiz(true)">
-          <option value="all">Tous les chapitres (1 à 4)</option>
+          <option value="all">Tous les chapitres (1 à 5)</option>
           <option value="Ch. 1">Chapitre 1 uniquement</option>
           <option value="Ch. 2">Chapitre 2 uniquement</option>
           <option value="Ch. 3">Chapitre 3 uniquement</option>
           <option value="Ch. 4">Chapitre 4 uniquement</option>
+          <option value="Ch. 5">Chapitre 5 uniquement</option>
         </select>
         <button class="btn" onclick="startQuiz(true)">🔀 Mélanger & Recommencer</button>
       </div>
@@ -692,6 +693,74 @@ print("Total en euros :", round(total_euros, 2), "EUR")</pre>
           </ul>
         </details>
       </div>
+
+      <!-- CHAPITRE 5 -->
+      <div class="card">
+        <h2>Ch. 5 — Fichiers, JSON & Erreurs (Interro : 20/20)</h2>
+        <h3>Cours essentiel</h3>
+        <ul>
+          <li><code>"r"</code> (*read* = lire) vs <code>"w"</code> (*write* = écrire, écrase l'ancien contenu). <code>with</code> referme automatiquement le fichier.</li>
+          <li><code>json.load(fichier)</code> lit ; <code>json.dump(donnees, fichier, indent=2)</code> sauvegarde. (<code>indent=2</code> uniquement en écriture !)</li>
+          <li><code>encoding="utf-8"</code> évite les bugs d'accents français sur Windows.</li>
+          <li><code>try / except</code> empêche le crash. Une <strong>Traceback</strong> se lit en partant de la <strong>dernière ligne</strong>.</li>
+        </ul>
+
+        <details>
+          <summary>🛠️ Variation 1 (Construire) — sauvegarde_notes.py</summary>
+          <p><strong>Besoin métier :</strong> Sauvegarder la configuration d'un assistant IA dans <code>assistant_config.json</code>, puis la relire et l'afficher.</p>
+          <p><strong>Prompt complet (4 blocs) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/sauvegarde_notes.py pour rendre la configuration d'un assistant IA permanente.
+Entrées : Dictionnaire config_assistant (nom, modele, temperature) et chemin_fichier.
+Règles : Sauvegarde dans assistant_config.json (json.dump, indent=2, utf-8), puis relis-le (json.load) dans un try/except FileNotFoundError et affiche les données.
+Contraintes : Code simple, variables en français, commentaires clairs.</pre>
+        </details>
+
+        <details>
+          <summary>🔍 Variations 2 / 2-bis / 2-ter (Audits complets avec code)</summary>
+          <p><strong>Var. 2 — Pourquoi Python refuse-t-il de sauvegarder ?</strong></p>
+          <pre>import json
+donnees = {"projet": "RAG Entreprise", "score": 92}
+with open("rapport.json", "r", encoding="utf-8") as fichier:
+    json.dump(donnees, fichier, indent=2)</pre>
+          <p><strong>Corrigé :</strong> Le fichier est ouvert en mode <code>"r"</code> (lecture seule) au lieu de <strong><code>"w"</code></strong> (écriture).</p>
+
+          <p><strong>Var. 2-bis — Quel est le bug si parametres.json existe ?</strong></p>
+          <pre>try:
+    with open("parametres.json", "r", encoding="utf-8") as fichier:
+        parametres = json.load(fichier)
+    print("Température :", parametres["temperature"])
+except FileNotFoundError:
+    print("Fichier parametres.json introuvable.")</pre>
+          <p><strong>Corrigé :</strong> Il manque <strong><code>import json</code></strong> tout en haut du fichier (<code>NameError</code>).</p>
+
+          <p><strong>Var. 2-ter — Lecture de Traceback :</strong></p>
+          <pre>Traceback (most recent call last):
+  File "assistant.py", line 7, in &lt;module&gt;
+    print("Budget :", config["budget"])
+KeyError: 'budget'</pre>
+          <p><strong>Corrigé :</strong> Erreur <strong><code>KeyError</code></strong> à la <strong>ligne 7</strong> de <code>assistant.py</code>.</p>
+        </details>
+
+        <details>
+          <summary>🚀 Variation 3 (Transposer) — lecteur_securise.py</summary>
+          <p><strong>Besoin métier :</strong> Lire en toute sécurité <code>assistant_config.json</code> sans jamais planter si le fichier manque ou si une clé manque.</p>
+          <p><strong>Prompt complet corrigé (4 blocs) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/lecteur_securise.py pour lire en toute sécurité la configuration JSON d'un assistant IA.
+Entrées : Importe json et définis chemin_fichier = "01 - APPRENDRE PYTHON/assistant_config.json".
+Règles : Ouvre en lecture ("r", encoding="utf-8") dans try/except, charge avec json.load et affiche nom et modele. Gère FileNotFoundError et KeyError as erreur avec un message clair en français.
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
+        </details>
+
+        <details>
+          <summary>📝 Interro Flash Ch. 5 (20/20) — Questions & Corrigés exacts</summary>
+          <ul>
+            <li><strong>Q1.</strong> <em>Différence entre <code>"r"</code> et <code>"w"</code> ?</em> → <strong><code>"r"</code></strong> lit ; <strong><code>"w"</code></strong> écrit (et écrase l'ancien contenu).</li>
+            <li><strong>Q2.</strong> <em><code>json.load</code> vs <code>json.dump</code> ?</em> → <strong><code>json.load</code></strong> lit ; <strong><code>json.dump</code></strong> sauvegarde.</li>
+            <li><strong>Q3.</strong> <em>Pourquoi <code>try / except</code> en production IA ?</em> → Pour ne pas faire planter le programme en cas d'erreur.</li>
+            <li><strong>Q4.</strong> <em>Par quelle ligne lire une Traceback ?</em> → La <strong>dernière ligne</strong> (type exact de l'erreur).</li>
+          </ul>
+        </details>
+      </div>
     </section>
 
     <footer>AI Engineer Academy • QCM & Fiches hors-ligne • 100 % gratuit</footer>
@@ -899,6 +968,53 @@ print("Total en euros :", round(total_euros, 2), "EUR")</pre>
         ],
         correct: 1,
         a: "Il faut toujours importer un module avec import datetime avant de pouvoir utiliser ses fonctions."
+      },
+      {
+        chap: "Ch. 5",
+        q: "Quelle est la différence entre open(..., \"r\") et open(..., \"w\") ?",
+        code: "",
+        options: [
+          "\"r\" lit le fichier ; \"w\" écrit dans le fichier (et écrase l'ancien contenu).",
+          "\"r\" supprime le fichier ; \"w\" lit le fichier.",
+          "Aucune différence.",
+          "\"r\" est pour le JSON et \"w\" est pour le PDF."
+        ],
+        correct: 0,
+        a: "\"r\" signifie read (lire). \"w\" signifie write (écrire) : attention, \"w\" écrase tout l'ancien contenu du fichier !"
+      },
+      {
+        chap: "Ch. 5",
+        q: "Quelle fonction du module json sert à SAUVEGARDER un dictionnaire dans un fichier ?",
+        code: "",
+        options: ["json.load()", "json.dump()", "json.read()", "json.print()"],
+        correct: 1,
+        a: "json.dump() sauvegarde (écrit) un dictionnaire/liste dans un fichier JSON ; json.load() lit un fichier JSON."
+      },
+      {
+        chap: "Ch. 5",
+        q: "À quoi sert indent=2 dans json.dump(donnees, fichier, indent=2) ?",
+        code: "",
+        options: [
+          "À lire le fichier plus vite.",
+          "À formater joliment le JSON sur plusieurs lignes avec un décalage de 2 espaces.",
+          "À chiffrer le fichier avec un mot de passe.",
+          "À traduire le fichier en anglais."
+        ],
+        correct: 1,
+        a: "indent=2 (uniquement en écriture) met le JSON en forme proprement sur plusieurs lignes. Et encoding=\"utf-8\" protège les accents français."
+      },
+      {
+        chap: "Ch. 5",
+        q: "Quand Python affiche une Traceback de 15 lignes, par quelle ligne commencer à lire ?",
+        code: "",
+        options: [
+          "La toute première ligne.",
+          "La ligne du milieu.",
+          "La toute dernière ligne (qui donne le type exact d'erreur).",
+          "Aucune, il faut supprimer le fichier."
+        ],
+        correct: 2,
+        a: "On lit toujours une Traceback en partant du bas : la dernière ligne indique le type d'erreur (ex : KeyError) et juste au-dessus on trouve le numéro de ligne."
       }
     ];
 

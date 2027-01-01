@@ -1,7 +1,7 @@
-# 🧠 Récapitulatif Cumulatif — Module 01 : Python (Chapitres 1 à 4)
+# 🧠 Récapitulatif Cumulatif — Module 01 : Python (Chapitres 1 à 5)
 
-> **Dernière mise à jour :** Chapitre 4 validé (`4/6`)  
-> **Moyenne des Interros Flash :** `19.63 / 20` (`20` | `19.5` | `19.5` | `19.5`)  
+> **Dernière mise à jour :** Chapitre 5 validé (`5/6`)  
+> **Moyenne des Interros Flash :** `19.70 / 20` (`20` | `19.5` | `19.5` | `19.5` | `20`)  
 > **Mode mobile interactif (QCM) :** Ouvre [Module_01_Revision_Mobile.html](Module_01_Revision_Mobile.html) sur ton téléphone pour réviser avec le **QCM interactif répétable à l'infini**.
 
 ---
@@ -112,5 +112,32 @@
    - **Corrigé :** **Une fonction Python** (`def ...: return ...`).
 3. **Question :** *Pourquoi utilise-t-on `import json` ou `import datetime` plutôt que de tout recoder soi-même ?*  
    - **Corrigé :** Pour ne pas réinventer la roue : ce sont des bibliothèques déjà écrites, testées et réutilisables.
-4. **Question :** *Que va faire Python si on exécute `aujourdhui = datetime.date.today()` puis `print(aujourdhui)` sans import ?*  
+4. **Question :** *Que va faire Python sur `aujourdhui = datetime.date.today()` puis `print(aujourdhui)` sans import ?*  
    - **Corrigé :** Python va planter avec une **`NameError: name 'datetime' is not defined`** car il manque `import datetime` en haut du fichier.
+
+---
+
+## Chapitre 5 — Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback)
+### Cours essentiel
+- **Modes d'ouverture (`with open(...)`)** : `"r"` (*read* = lire) vs `"w"` (*write* = écrire, écrase l'ancien contenu). `with` referme automatiquement le fichier.
+- **JSON (`import json`)** : `json.load(fichier)` (lire) vs `json.dump(donnees, fichier, ensure_ascii=False, indent=2)` (sauvegarder).
+- **`indent=2`** : met le JSON en forme sur plusieurs lignes (**uniquement en écriture**). **`encoding="utf-8"`** : protège les accents français sur Windows.
+- **`try / except`** : empêche le programme de planter en cas d'erreur (`FileNotFoundError`, `KeyError`).
+- **Traceback** : toujours lire **en partant de la dernière ligne** (type d'erreur exact), puis juste au-dessus le numéro de ligne.
+
+### Variations, Tests & Corrigés exacts
+- **Var. 1 (`sauvegarde_notes.py`)** : Sauvegarder `config_assistant` dans `assistant_config.json` puis relire et afficher.
+- **Var. 2 (Audit)** : `open("rapport.json", "r", ...)` avec `json.dump(...)` → remplacer `"r"` par **`"w"`**.
+- **Var. 2-bis (Audit)** : `json.load(...)` sans `import json` → **`NameError`**, ajouter `import json` tout en haut.
+- **Var. 2-ter (Traceback)** : `KeyError: 'budget'` à la **ligne 7** de `assistant.py`.
+- **Var. 3 (`lecteur_securise.py`)** : Lecture sécurisée de `assistant_config.json` avec `try / except FileNotFoundError` et `except KeyError as erreur`.
+
+### Interro Flash Ch. 5 (`20 / 20`) — Questions & Corrigés exacts
+1. **Question :** *Quelle différence entre `"r"` et `"w"` ?*  
+   - **Corrigé :** `"r"` sert à **lire** ; `"w"` sert à **écrire** (et écrase l'ancien contenu).
+2. **Question :** *`json.load` vs `json.dump` : laquelle sauvegarde et laquelle lit ?*  
+   - **Corrigé :** `json.load` **lit** ; `json.dump` **sauvegarde**.
+3. **Question :** *Pourquoi utiliser `try / except` en production IA ?*  
+   - **Corrigé :** Pour ne pas faire planter le programme en cas d'erreur.
+4. **Question :** *Quelle ligne lis-tu en premier dans une Traceback ?*  
+   - **Corrigé :** La **dernière ligne**, qui donne le type exact de l'erreur.
