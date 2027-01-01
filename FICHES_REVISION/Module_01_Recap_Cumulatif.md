@@ -1,7 +1,7 @@
-# 🧠 Récapitulatif Cumulatif — Module 01 : Python (Chapitres 1 à 5)
+# 🧠 Fiche Maîtresse — Module 01 : Python (Chapitres 1 à 6 — VALIDÉ ✅)
 
-> **Dernière mise à jour :** Chapitre 5 validé (`5/6`)  
-> **Moyenne des Interros Flash :** `19.70 / 20` (`20` | `19.5` | `19.5` | `19.5` | `20`)  
+> **Statut :** Module 01 **VALIDÉ** (`6/6`) 🏆  
+> **Moyenne Générale du Module 01 :** **`19.75 / 20`** (`20` | `19.5` | `19.5` | `19.5` | `20` | `20`)  
 > **Mode mobile interactif (QCM) :** Ouvre [Module_01_Revision_Mobile.html](Module_01_Revision_Mobile.html) sur ton téléphone pour réviser avec le **QCM interactif répétable à l'infini**.
 
 ---
@@ -141,3 +141,13 @@
    - **Corrigé :** Pour ne pas faire planter le programme en cas d'erreur.
 4. **Question :** *Quelle ligne lis-tu en premier dans une Traceback ?*  
    - **Corrigé :** La **dernière ligne**, qui donne le type exact de l'erreur.
+
+---
+
+## Chapitre 6 — Mini-Projet Final & Validation du Module 01 (`20 / 20`)
+- **Mini-Projet :** `01 - APPRENDRE PYTHON/analyseur_prompts.py` → génère `rapport_analyse.json` et le relit en sécurité (`try / except FileNotFoundError` & `KeyError`).
+- **Pièges évités :** coûts en **`float`** (`0.5`, jamais `"0.5$"` en `str`), boucle **`for`** (pas `json.load`) pour parcourir une liste, `indent=2` uniquement dans `json.dump`, `len(liste_prompts)` pour compter les éléments.
+- **Validation Finale (`20 / 20`) :**
+  1. `couts = [1.5, "2.0", 0.5]` + `total + cout` → **`TypeError`** (enlever les guillemets autour de `"2.0"`).
+  2. `open(chemin, "w", ...)` + `json.load(...)` → Remplacer `"w"` par **`"r"`** (sinon écrasement du fichier !).
+  3. Réflexe n°1 face à une Traceback → Lire la **dernière ligne**.

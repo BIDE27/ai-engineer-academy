@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Révision Mobile QCM — Module 01 Python (Ch. 1 à 5)</title>
+  <title>Fiche Maîtresse QCM — Module 01 Python (VALIDÉ 19,75/20)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -239,11 +239,11 @@
 <body>
   <div class="container">
     <header>
-      <h1>🐍 Module 01 — Révision QCM (Ch. 1 à 5)</h1>
-      <p>QCM cliquable avec corrigés détaillés + récap complet des Variations & Interros.</p>
+      <h1>🏆 Module 01 — Python VALIDÉ (Ch. 1 à 6)</h1>
+      <p>Fiche Maîtresse hors-ligne • QCM cliquable + tous les corrigés.</p>
       <div class="stats">
-        <span class="pill">5/6 chapitres validés</span>
-        <span class="pill">Moyenne : 19,70 / 20</span>
+        <span class="pill">6/6 chapitres ✅</span>
+        <span class="pill">Moyenne : 19,75 / 20</span>
         <span class="pill" id="count-pill">21 QCM</span>
       </div>
     </header>
@@ -257,7 +257,7 @@
     <section id="panel-quiz">
       <div class="controls">
         <select id="filter-chap" class="btn" onchange="startQuiz(true)">
-          <option value="all">Tous les chapitres (1 à 5)</option>
+          <option value="all">Tous les chapitres (1 à 6)</option>
           <option value="Ch. 1">Chapitre 1 uniquement</option>
           <option value="Ch. 2">Chapitre 2 uniquement</option>
           <option value="Ch. 3">Chapitre 3 uniquement</option>
@@ -758,6 +758,28 @@ Contraintes : Code simple, variables en français sans accents, commentaires cla
             <li><strong>Q2.</strong> <em><code>json.load</code> vs <code>json.dump</code> ?</em> → <strong><code>json.load</code></strong> lit ; <strong><code>json.dump</code></strong> sauvegarde.</li>
             <li><strong>Q3.</strong> <em>Pourquoi <code>try / except</code> en production IA ?</em> → Pour ne pas faire planter le programme en cas d'erreur.</li>
             <li><strong>Q4.</strong> <em>Par quelle ligne lire une Traceback ?</em> → La <strong>dernière ligne</strong> (type exact de l'erreur).</li>
+          </ul>
+        </details>
+      </div>
+
+      <!-- CHAPITRE 6 -->
+      <div class="card">
+        <h2>Ch. 6 — Mini-Projet Final & Validation Module 01 (20/20 🏆)</h2>
+        <details>
+          <summary>🏗️ Mini-Projet Final — analyseur_prompts.py</summary>
+          <p><strong>Besoin métier :</strong> Auditer une série de 4 appels IA, calculer total/réussites/échecs/coût total, sauvegarder dans <code>rapport_analyse.json</code> et relire en toute sécurité.</p>
+          <p><strong>Prompt complet corrigé (4 blocs) :</strong></p>
+          <pre>Cadre : Crée 01 - APPRENDRE PYTHON/analyseur_prompts.py pour auditer une série d'appels IA et sauvegarder un rapport JSON.
+Entrées : Importe json, définis chemin_rapport = "01 - APPRENDRE PYTHON/rapport_analyse.json" et liste_prompts (4 dictionnaires avec texte, cout en float et statut).
+Règles : Crée calculer_cout_total(requetes) qui retourne la somme arrondie à 2 décimales. Parcours liste_prompts avec for pour construire bilan, sauvegarde avec json.dump ("w", utf-8, indent=2), puis relis avec json.load ("r") dans try/except (FileNotFoundError, KeyError) et affiche le bilan.
+Contraintes : Code simple, variables en français sans accents, commentaires clairs.</pre>
+        </details>
+        <details>
+          <summary>🎓 Examen de Validation Finale (20/20) — Questions & Corrigés exacts</summary>
+          <ul>
+            <li><strong>Audit A :</strong> <code>couts = [1.5, "2.0", 0.5]</code> + <code>total = total + cout</code> → <strong>Corrigé :</strong> <code>TypeError</code>, remplacer <code>"2.0"</code> par <code>2.0</code> (<code>float</code>).</li>
+            <li><strong>Audit B :</strong> <code>open(chemin, "w", ...)</code> + <code>json.load(fichier)</code> → <strong>Corrigé :</strong> remplacer <code>"w"</code> par <strong><code>"r"</code></strong> (sinon écrasement du fichier !).</li>
+            <li><strong>Synthèse :</strong> Réflexe n°1 face à une Traceback → lire la <strong>dernière ligne</strong> (type d'erreur).</li>
           </ul>
         </details>
       </div>

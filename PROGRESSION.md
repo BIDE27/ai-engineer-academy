@@ -1,18 +1,18 @@
 # 📊 PROGRESSION & CHECKLISTS — AI ENGINEER ACADEMY
 
 > **📍 OÙ J'EN SUIS ACTUELLEMENT :**
-> - **Module en cours** : Module 01 — Apprendre Python
-> - **Chapitre en cours** : Chapitre 6 — Mini-Projet Final & Validation (Lecture + Pilotage IA)
-> - **Dernière séance** : [2027-01-01 — Séance 05 : Module 01 Chapitre 5 validé (20/20)](JOURNAL_DES_SEANCES/2027-01-01_Seance_05_Python_Chapitre5.md)
-> - **Prochaine action attendue** : Réaliser le Mini-Projet Final du Module 01 (et validation) pour passer au Module 02.
+> - **Module en cours** : Module 02 — Outils du Builder et API
+> - **Chapitre en cours** : Chapitre 1 — Le Terminal et les Environnements Virtuels (`uv`/`venv`)
+> - **Dernière séance** : [2027-01-01 — Séance 06 : Validation Finale Module 01 (20/20 — Moyenne 19.75/20)](JOURNAL_DES_SEANCES/2027-01-01_Seance_06_Python_Chapitre6_Validation_Module01.md)
+> - **Prochaine action attendue** : Démarrer le **Module 02 — Chapitre 1** (Terminal et Environnements Virtuels).
 
 ---
 
 ## 🎯 Avancement global par module
 
 - [x] **00 - Guide Général & Méthode v2.0** (Plan validé + Règle des 10% + Suivi GitHub)
-- [ ] **01 - Apprendre Python** (En cours — 5/6 chapitres)
-- [ ] **02 - Outils du Builder et API** (0/5 chapitres)
+- [x] **01 - Apprendre Python** (VALIDÉ ✅ — 6/6 chapitres — Moyenne : **19.75/20**)
+- [ ] **02 - Outils du Builder et API** (En cours — 0/5 chapitres)
 - [ ] **03 - Données, SQL et Data Science Moderne** (0/5 chapitres)
 - [ ] **04 - Deep Learning et Transformers** (0/4 chapitres)
 - [ ] **05 - Ingénierie des LLM et Prompting Avancé** (0/5 chapitres)
@@ -32,10 +32,10 @@
 - [x] Chapitre 3 : Collections (Listes & Dictionnaires — le langage de l'IA) *(Validé — 19.5/20)*
 - [x] Chapitre 4 : Fonctions, Modules et Bibliothèques *(Validé — 19.5/20)*
 - [x] Chapitre 5 : Fichiers, JSON et Gestion des Erreurs (`try/except`, Traceback) *(Validé — 20/20)*
-- [ ] Chapitre 6 : Mini-Projet Final & Validation (Lecture + Pilotage IA) *(En cours)*
+- [x] Chapitre 6 : Mini-Projet Final & Validation (Lecture + Pilotage IA) *(Validé — 20/20)*
 
 ### 🛠️ Module 02 — Outils du Builder et API
-- [ ] Chapitre 1 : Le Terminal et les Environnements Virtuels (`uv`/`venv`)
+- [ ] Chapitre 1 : Le Terminal et les Environnements Virtuels (`uv`/`venv`) *(En cours)*
 - [ ] Chapitre 2 : Git & GitHub — Le filet de sécurité du Builder
 - [ ] Chapitre 3 : Sécurité et Variables d'Environnement (`.env`)
 - [ ] Chapitre 4 : Comprendre les APIs et le format JSON (codes HTTP)
